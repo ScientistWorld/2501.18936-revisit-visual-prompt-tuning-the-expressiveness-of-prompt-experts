@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Audit passed and restored core_claim. Submit one additional CIFAR-100 few-shot seed replicate (seed 21) to test whether the VAPT-over-VPT accuracy and parameter-efficiency result holds beyond the minimum setting."
