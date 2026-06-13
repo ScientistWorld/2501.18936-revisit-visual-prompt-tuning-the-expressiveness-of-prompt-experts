@@ -27,4 +27,16 @@ cd /home/user
 mkdir -p scoring
 
 RUNS_DIR="${1:-/home/user/checkpoints/cifar100_prompting}"
-python -m eval.score_prompting --runs-dir "$RUNS_DIR" --output /home/user/scoring/scores.json
+EXPERIMENT_NAME="${2:-cifar100_low_data_prompting}"
+OUTPUT="${3:-/home/user/scoring/scores.json}"
+
+MERGE_FLAG=()
+if [ "${MERGE_SCORES:-0}" = "1" ]; then
+  MERGE_FLAG=(--merge)
+fi
+
+python -m eval.score_prompting \
+  --runs-dir "$RUNS_DIR" \
+  --experiment-name "$EXPERIMENT_NAME" \
+  --output "$OUTPUT" \
+  "${MERGE_FLAG[@]}"

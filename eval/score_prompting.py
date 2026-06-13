@@ -22,7 +22,9 @@ def load_result(path: str) -> Dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs-dir", default="/home/user/checkpoints/cifar100_prompting")
+    parser.add_argument("--experiment-name", default="cifar100_low_data_prompting")
     parser.add_argument("--output", default="/home/user/scoring/scores.json")
+    parser.add_argument("--merge", action="store_true")
     args = parser.parse_args()
 
     results = {}
@@ -39,13 +41,12 @@ def main() -> None:
     if not results:
         raise FileNotFoundError(f"No prediction artifacts found under {args.runs_dir}")
 
-    payload = {
-        "experiments": {
-            "cifar100_low_data_prompting": {
-                "results": results
-            }
-        }
-    }
+    if args.merge and os.path.exists(args.output):
+        with open(args.output, "r") as handle:
+            payload = json.load(handle)
+    else:
+        payload = {"experiments": {}}
+    payload.setdefault("experiments", {})[args.experiment_name] = {"results": results}
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
     with open(args.output, "w") as handle:
         json.dump(payload, handle, indent=2)

@@ -17,7 +17,9 @@ set -e
 
 cd /home/user
 
-OUT_DIR="/home/user/checkpoints/cifar100_prompting/vpt"
+OUTPUT_ROOT="${OUTPUT_ROOT:-/home/user/checkpoints/cifar100_prompting}"
+EXPERIMENT_NAME="${EXPERIMENT_NAME:-cifar100_low_data_prompting}"
+OUT_DIR="$OUTPUT_ROOT/vpt"
 mkdir -p "$OUT_DIR"
 
 python -m method.train_prompting \
@@ -27,9 +29,10 @@ python -m method.train_prompting \
   --batch-size "${BATCH_SIZE:-64}" \
   --lr "${VPT_LR:-0.01}" \
   --weight-decay "${VPT_WEIGHT_DECAY:-0.0001}" \
+  --seed "${SEED:-13}" \
   --train-per-class "${TRAIN_PER_CLASS:-50}" \
   --test-per-class "${TEST_PER_CLASS:-20}" \
   --prompt-tokens "${VPT_PROMPT_TOKENS:-20}" \
   --eval-every "${EVAL_EVERY:-1}"
 
-bash scripts/evaluate.sh /home/user/checkpoints/cifar100_prompting
+bash scripts/evaluate.sh "$OUTPUT_ROOT" "$EXPERIMENT_NAME"
