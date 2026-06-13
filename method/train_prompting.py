@@ -61,6 +61,7 @@ def main() -> None:
     parser.add_argument("--prompt-tokens", type=int, default=None)
     parser.add_argument("--hidden-dim", type=int, default=16)
     parser.add_argument("--kernel-size", type=int, default=2)
+    parser.add_argument("--eval-every", type=int, default=1)
     args = parser.parse_args()
 
     seed_everything(args.seed)
@@ -111,15 +112,17 @@ def main() -> None:
             losses.append(loss.item())
             accs.append(accuracy(logits.detach(), labels))
         scheduler.step()
-        eval_metrics = run_eval(model, test_loader, device)
+        should_eval = ((epoch + 1) % max(1, args.eval_every) == 0) or (epoch + 1 == args.epochs)
+        eval_metrics = run_eval(model, test_loader, device) if should_eval else None
         epoch_record = {
             "epoch": epoch + 1,
             "train_loss": float(np.mean(losses)),
             "train_accuracy": float(np.mean(accs)),
-            "test_loss": eval_metrics["loss"],
-            "test_accuracy": eval_metrics["accuracy"],
             "lr": scheduler.get_last_lr()[0],
         }
+        if eval_metrics is not None:
+            epoch_record["test_loss"] = eval_metrics["loss"]
+            epoch_record["test_accuracy"] = eval_metrics["accuracy"]
         history.append(epoch_record)
         print(json.dumps(epoch_record), flush=True)
 

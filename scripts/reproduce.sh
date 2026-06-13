@@ -22,6 +22,9 @@ export EPOCHS="${EPOCHS:-20}"
 export BATCH_SIZE="${BATCH_SIZE:-64}"
 export TRAIN_PER_CLASS="${TRAIN_PER_CLASS:-50}"
 export TEST_PER_CLASS="${TEST_PER_CLASS:-100}"
+export VPT_LR="${VPT_LR:-0.01}"
+export VAPT_LR="${VAPT_LR:-0.03}"
+export EVAL_EVERY="${EVAL_EVERY:-5}"
 
 bash scripts/baseline.sh
 bash scripts/method.sh

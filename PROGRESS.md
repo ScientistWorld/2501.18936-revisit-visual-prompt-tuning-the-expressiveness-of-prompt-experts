@@ -5,19 +5,24 @@
 - Paper analysis identified VAPT as deep visual prompt tuning where prompts after the first ViT block are regenerated from current image tokens by per-block LayerNorm, a shared-kernel channel-wise convolution, token-wise projectors, and a shared residual MLP feature projector.
 - A compact PyTorch/timm implementation of VPT and VAPT has been added for a scaled CIFAR-100 low-data benchmark. The ViT backbone is frozen and only prompts plus the classifier head are trainable.
 - Download commands for CIFAR-100 and a DeiT-Tiny ImageNet-1K checkpoint were verified and encoded in `scripts/download.sh`.
+- Smoke-test job `8342e943-3c8` ran both VPT and VAPT end-to-end and produced evaluator-compatible prediction artifacts.
 
 ## Results
 
-- No compute-node result yet. The next submitted job smoke-tests VPT and VAPT end-to-end and writes `scoring/scores.json`.
+- Smoke test on CIFAR-100 with 20 training images per class, 10 test images per class, 3 epochs:
+  - VPT: 6.2% accuracy, 65,380 trainable parameters, 1.17% tuned.
+  - VAPT: 57.0% accuracy, 46,208 trainable parameters, 0.83% tuned.
+- This establishes `method_runs` and is directionally consistent with the paper's core accuracy/parameter-efficiency claim, but it remains a smoke test. A longer run is needed before claiming `core_claim`.
 
 ## Remaining
 
-- Run the smoke-test job to verify the method executes end-to-end.
-- If the smoke test succeeds, run a longer low-data experiment and compare VAPT against VPT on accuracy plus trainable-parameter constraints.
+- Run the longer low-data experiment with 50 training images per class, the full CIFAR-100 test split, 20 epochs, and method-specific learning rates.
+- If VAPT still improves accuracy while using fewer trainable parameters, update the milestone to `core_claim`.
 
 ## Issues
 
 - Local login-node Python does not have PyTorch installed, so only syntax-level validation was possible locally. Model execution is deferred to the compute container where dependencies are installed through `environment/setup.sh`.
+- The 3-epoch static VPT smoke baseline was still near chance. The longer run now uses a lower baseline learning rate and more epochs, reflecting the paper's hyperparameter-search protocol more fairly.
 
 ## Deviations from Paper
 

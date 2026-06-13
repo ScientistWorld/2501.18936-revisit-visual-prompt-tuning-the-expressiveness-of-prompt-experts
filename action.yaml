@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Smoke-test the VPT baseline and VAPT method on small CIFAR-100 subsets, then run the method-agnostic evaluator."
+test: false
+milestone: method_runs
+notes: "Run the longer low-data CIFAR-100 VPT vs VAPT experiment with final method-agnostic scoring for the core claim."
