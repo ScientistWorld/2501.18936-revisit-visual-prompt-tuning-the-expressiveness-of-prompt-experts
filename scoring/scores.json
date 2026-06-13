@@ -9,9 +9,9 @@
           "num_examples": 10000.0
         },
         "vapt": {
-          "accuracy": 67.76,
-          "tuned_percent": 0.8294941464367367,
-          "trainable_params": 46208.0,
+          "accuracy": 66.32,
+          "tuned_percent": 1.1222955655149702,
+          "trainable_params": 62704.0,
           "num_examples": 10000.0
         }
       }
