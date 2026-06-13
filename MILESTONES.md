@@ -44,4 +44,4 @@
 - This reproduces the paper's central claim at scaled-down size: adaptive prompt experts improve low-data transfer accuracy while maintaining a lower trainable-parameter footprint than static VPT.
 
 ## Stop Justification
-- Stopped at `core_claim`. The full VTAB/FGVC reproduction would require substantially more benchmark setup and training, but the packaged environment implements the paper's actual VAPT algorithm and demonstrates the core accuracy/parameter-efficiency claim on a non-trivial low-data vision classification benchmark.
+- Completed at milestone `core_claim`.

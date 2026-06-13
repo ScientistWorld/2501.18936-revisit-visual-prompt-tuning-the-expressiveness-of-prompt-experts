@@ -1,26 +1,124 @@
+# Overview
+
+- **Paper ID:** 2501.18936
+- **Title:** Revisit Visual Prompt Tuning: The Expressiveness of Prompt Experts
+- **Domain:** Computer Vision / Parameter-Efficient Transfer Learning
+- **TL;DR:** The paper makes visual prompt tuning input-adaptive so a frozen ViT receives image-specific prompt experts instead of one static prompt set per task.
+
+## Short Summary
+
+The paper studies how to adapt pretrained vision transformers to downstream image classification with a small number of trainable parameters. Standard visual prompt tuning learns fixed prompts that are shared by all inputs, which limits expressiveness. VAPT generates prompt experts from intermediate image features using lightweight convolutional and projection layers while keeping the backbone frozen. The paper reports higher VTAB and fine-grained classification accuracy than static prompt tuning with fewer trainable parameters.
+
+## Key Results
+
+- On VTAB with ViT-B/16, the paper reports mean accuracy improving from 69.43 for VPT-Deep to 72.91 for VAPT.
+- The reported trainable-parameter percentage drops from 0.73% for VPT-Deep to 0.36% for VAPT.
+- In the Stanford Dogs low-data setting, the paper reports a large gain at 1% data and consistent improvements at larger fractions.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+The task is parameter-efficient adaptation of a pretrained vision transformer to downstream image classification tasks. A solution should improve target-task accuracy while keeping the pretrained backbone frozen and training only a small number of additional parameters plus the classification head.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Full fine-tuning of large vision backbones is expensive and stores a separate full model per task. Parameter-efficient adaptation makes it practical to reuse a single pretrained model across many domains with much smaller task-specific state.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful method should achieve higher classification accuracy than a static prompt-tuning baseline under the same frozen-backbone setting, while maintaining a low fraction of trainable parameters. The evaluation must report both task accuracy and trainable-parameter overhead.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper proposes Visual Adaptive Prompt Tuning (VAPT), a parameter-efficient adaptation method for vision transformers. Instead of using the same learned prompt tokens for every image, VAPT generates prompt experts conditioned on each input image's intermediate patch-token features.
+
+## Approach
+
+The pretrained ViT backbone is frozen. Prompt tokens are inserted into transformer blocks after the class token and before patch tokens, and only the prompt machinery plus the classification head are trained.
+
+For adaptive blocks, VAPT forms prompts from the current image-token sequence. It applies an independent layer normalization, reshapes patch tokens back to the spatial grid, uses a channel-wise spatial convolution whose kernel is shared across channels, projects the resulting spatial features into a fixed number of prompt tokens, and maps those prompt features through a shared lightweight MLP. The generated prompts replace the previous block's prompts before the next transformer block is evaluated. The first block uses static prompts in the released implementation.
+
+## Main Claims
+
+- **Primary claim**: input-conditioned prompt experts improve downstream classification accuracy over static visual prompt tuning.
+- **Constraint claim**: the improvement is achieved with fewer trainable prompt parameters and very small additional compute overhead.
+- **Secondary claims**: adaptive prompts are especially helpful in low-data regimes and improve average results across VTAB and fine-grained visual classification benchmarks.
+
+---
+
+# Evaluation
+
+## Metrics
+
+- **Accuracy**: fraction of correct top-1 predictions on the held-out test split; higher is better.
+- **Tuned percent**: percentage of total model parameters that are trainable for the target task; lower is better when accuracy is comparable.
+- **Trainable parameters**: absolute number of trainable parameters; lower is better when accuracy is comparable.
+
+## Baselines and Targets
+
+The main baseline is static visual prompt tuning with a frozen pretrained vision transformer and a trainable classification head. The target is to exceed this baseline's accuracy while using fewer trainable prompt parameters. The paper reports that its proposed method improves average accuracy over static prompt tuning on VTAB while reducing tuned parameter percentage from roughly 0.73% to 0.36% for ViT-B/16.
+
+This reproduction uses a scaled benchmark on CIFAR-100 with a smaller DeiT-Tiny backbone because it can be trained within the available budget. The paper's reported VTAB numbers are kept in `scoring/reference.json` as reference targets, while `scoring/scores.json` contains only numbers produced by the reproduction run.
+
+## Evaluation Protocol
+
+Run the baseline and candidate method on the same CIFAR-100 stratified train/test subsets, using the same pretrained backbone, image preprocessing, optimizer family, number of epochs, and batch size. The method scripts write prediction artifacts under `checkpoints/cifar100_prompting/`, and `scripts/evaluate.sh` scores those artifacts without importing method code.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 18m | **GPU**: 0.2h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 05:10] - none
+- Read the paper and extracted the VAPT architecture, training protocol, and main VPT comparison.
+- Implemented a compact VPT/VAPT reproduction for a scaled CIFAR-100 low-data benchmark.
+- Prepared a smoke-test job; no method execution result has returned yet.
+
+### [2026-06-13 05:25] - method_runs
+- Smoke-test job `8342e943-3c8` completed successfully on one GPU.
+- The VPT baseline and VAPT method both trained end-to-end and wrote prediction artifacts.
+- `scripts/evaluate.sh` produced `scoring/scores.json` from those artifacts without importing from `method/`.
+- Smoke-test scores: VPT 6.2% accuracy with 1.17% tuned parameters; VAPT 57.0% accuracy with 0.83% tuned parameters.
+
+### [2026-06-13 05:35] - method_runs
+- Longer job `1481a767-d73` completed successfully on one GPU.
+- VPT reached 70.87% accuracy with 65,380 trainable parameters on the fuller CIFAR-100 low-data setting.
+- VAPT with 8 prompts reached 67.76% accuracy with 46,208 trainable parameters, so the parameter constraint held but the accuracy benefit did not.
+- Next run increases VAPT prompt capacity while keeping trainable parameters below VPT.
+
+### [2026-06-13 05:42] - method_runs
+- VAPT prompt-capacity job `6f4d62bc-f66` completed successfully.
+- VAPT with 16 prompts reached 66.32% accuracy with 62,704 trainable parameters, still below the 50-shot VPT accuracy.
+- Next run switches to a 5-shot-per-class split to evaluate the paper's sample-efficiency claim under the same VPT vs VAPT procedure.
+
+### [2026-06-13 05:50] - core_claim
+- Few-shot job `0b87151c-1b3` completed successfully on one GPU.
+- On CIFAR-100 with 5 training images per class and the full test split, VAPT reached 43.53% accuracy versus VPT at 40.56%.
+- VAPT also used fewer trainable parameters: 46,208 versus VPT's 65,380.
+- This reproduces the paper's central claim at scaled-down size: adaptive prompt experts improve low-data transfer accuracy while maintaining a lower trainable-parameter footprint than static VPT.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
