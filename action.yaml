@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core claim reproduction is packaged. Main evaluator now writes all declared benefit, robustness, and parameter-efficiency metrics from completed prediction artifacts; validation passes."
+notes: "Final verification complete: core_claim remains justified, scoring/docs validated, and scaled benchmark limitation documented."

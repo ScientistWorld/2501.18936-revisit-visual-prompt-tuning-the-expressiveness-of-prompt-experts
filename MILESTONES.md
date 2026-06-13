@@ -20,3 +20,7 @@
 ### [2026-06-13 06:09] - core_claim
 - Updated the main evaluator to emit all declared benefit, robustness, and parameter-efficiency metrics from saved prediction artifacts.
 - Regenerated `scoring/scores.json`; VAPT remains ahead of VPT on accuracy, balanced accuracy, low-quartile class accuracy, class-accuracy standard deviation, tuned percentage, and trainable parameter count for the completed seed-13 run.
+
+### [2026-06-13 06:12] - core_claim
+- Final verification confirmed the claimed milestone remains justified, strict problem/evaluation documentation is method-agnostic, and `python validate.py --compare` passes.
+- Documented the scaled-reference limitation and cleaned tracked generated trajectory logs from the repo state.

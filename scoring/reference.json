@@ -2,6 +2,7 @@
   "experiments": {
     "cifar100_low_data_prompting": {
       "description": "Scaled low-data CIFAR-100 classification benchmark for the paper's central VAPT-vs-VPT claim.",
+      "notes": "Paper context values are from Table 1's ViT-B/16 supervised ImageNet-21K VTAB Natural averages for VPT-Deep and VAPT. Trainable parameter counts are derived from the reported tuned percentages and 85.8M total parameters. The reproduced scores are from the scaled CIFAR-100/DeiT-Tiny benchmark in scores.json.",
       "weight": 1.0,
       "primary_metric": "accuracy",
       "metrics": {

@@ -3,15 +3,18 @@
 ## Metrics
 
 - **Accuracy**: fraction of correct top-1 predictions on the held-out test split; higher is better.
+- **Balanced accuracy**: unweighted mean of per-class accuracy; higher is better.
+- **Low-quartile class accuracy**: mean accuracy over the weakest quarter of classes; higher is better.
+- **Class-accuracy standard deviation**: spread of per-class accuracies; lower is better.
 - **Tuned percent**: percentage of total model parameters that are trainable for the target task; lower is better when accuracy is comparable.
 - **Trainable parameters**: absolute number of trainable parameters; lower is better when accuracy is comparable.
 
 ## Baselines and Targets
 
-The main baseline is static visual prompt tuning with a frozen pretrained vision transformer and a trainable classification head. The target is to exceed this baseline's accuracy while using fewer trainable prompt parameters. The paper reports that its proposed method improves average accuracy over static prompt tuning on VTAB while reducing tuned parameter percentage from roughly 0.73% to 0.36% for ViT-B/16.
+The main comparison is against the provided parameter-efficient frozen-backbone baseline with the same data, preprocessing, and classifier-head training. The target is to exceed this baseline's accuracy while using fewer task-specific trainable parameters.
 
-This reproduction uses a scaled benchmark on CIFAR-100 with a smaller DeiT-Tiny backbone because it can be trained within the available budget. The paper's reported VTAB numbers are kept in `scoring/reference.json` as reference targets, while `scoring/scores.json` contains only numbers produced by the reproduction run.
+This reproduction uses a scaled benchmark on CIFAR-100 with a smaller pretrained backbone because it can be trained within the available budget. The paper's reported large-scale numbers are kept in `scoring/reference.json` as context, while `scoring/scores.json` contains only numbers produced by the reproduction run.
 
 ## Evaluation Protocol
 
-Run the baseline and candidate method on the same CIFAR-100 stratified train/test subsets, using the same pretrained backbone, image preprocessing, optimizer family, number of epochs, and batch size. The method scripts write prediction artifacts under `checkpoints/cifar100_prompting/`, and `scripts/evaluate.sh` scores those artifacts without importing method code.
+Run the baseline and candidate method on the same CIFAR-100 stratified train/test subsets, using the same pretrained backbone, image preprocessing, optimizer family, number of epochs, and batch size. Candidate runs must write prediction artifacts under a method-specific subdirectory of the run directory, and `scripts/evaluate.sh` scores those artifacts without importing method code.
