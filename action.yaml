@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run evaluate_train.sh and evaluate_test.sh against final CIFAR-100 prediction artifacts; populate split scores."
+notes: "Stratified per-class half split over saved CIFAR-100 predictions; 14 train metrics, 14 test metrics; VAPT-VPT accuracy gap is +2.30 train and +3.64 test; caveat: parameter counts are self-reported by artifacts."
