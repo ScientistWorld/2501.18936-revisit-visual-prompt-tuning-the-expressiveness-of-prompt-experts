@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-13 05:10] - none
+- Read the paper and extracted the VAPT architecture, training protocol, and main VPT comparison.
+- Implemented a compact VPT/VAPT reproduction for a scaled CIFAR-100 low-data benchmark.
+- Prepared a smoke-test job; no method execution result has returned yet.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

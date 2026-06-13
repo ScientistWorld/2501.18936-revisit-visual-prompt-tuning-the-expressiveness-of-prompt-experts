@@ -1,0 +1,31 @@
+{
+  "experiments": {
+    "cifar100_low_data_prompting": {
+      "description": "Scaled low-data CIFAR-100 classification benchmark for the paper's central VAPT-vs-VPT claim.",
+      "weight": 1.0,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "tuned_percent": {"higher_is_better": false, "coefficient": -0.3},
+        "trainable_params": {"higher_is_better": false, "coefficient": -0.2},
+        "num_examples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "vpt": {
+          "type": "baseline",
+          "accuracy": 78.48,
+          "tuned_percent": 0.73,
+          "trainable_params": 626000.0,
+          "num_examples": 19000.0
+        },
+        "vapt": {
+          "type": "proposed",
+          "accuracy": 81.43,
+          "tuned_percent": 0.36,
+          "trainable_params": 309000.0,
+          "num_examples": 19000.0
+        }
+      }
+    }
+  }
+}

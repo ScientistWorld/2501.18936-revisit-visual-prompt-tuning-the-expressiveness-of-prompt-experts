@@ -18,7 +18,11 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+export EPOCHS="${EPOCHS:-20}"
+export BATCH_SIZE="${BATCH_SIZE:-64}"
+export TRAIN_PER_CLASS="${TRAIN_PER_CLASS:-50}"
+export TEST_PER_CLASS="${TEST_PER_CLASS:-100}"
+
+bash scripts/baseline.sh
+bash scripts/method.sh
+bash scripts/evaluate.sh /home/user/checkpoints/cifar100_prompting

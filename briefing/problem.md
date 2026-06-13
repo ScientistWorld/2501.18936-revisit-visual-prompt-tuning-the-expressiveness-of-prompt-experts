@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+The task is parameter-efficient adaptation of a pretrained vision transformer to downstream image classification tasks. A solution should improve target-task accuracy while keeping the pretrained backbone frozen and training only a small number of additional parameters plus the classification head.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Full fine-tuning of large vision backbones is expensive and stores a separate full model per task. Parameter-efficient adaptation makes it practical to reuse a single pretrained model across many domains with much smaller task-specific state.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful method should achieve higher classification accuracy than a static prompt-tuning baseline under the same frozen-backbone setting, while maintaining a low fraction of trainable parameters. The evaluation must report both task accuracy and trainable-parameter overhead.

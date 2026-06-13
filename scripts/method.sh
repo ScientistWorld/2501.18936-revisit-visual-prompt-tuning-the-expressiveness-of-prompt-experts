@@ -10,5 +10,18 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+OUT_DIR="/home/user/checkpoints/cifar100_prompting/vapt"
+mkdir -p "$OUT_DIR"
+
+python -m method.train_prompting \
+  --kind vapt \
+  --output-dir "$OUT_DIR" \
+  --epochs "${EPOCHS:-5}" \
+  --batch-size "${BATCH_SIZE:-64}" \
+  --train-per-class "${TRAIN_PER_CLASS:-50}" \
+  --test-per-class "${TEST_PER_CLASS:-20}" \
+  --prompt-tokens "${VAPT_PROMPT_TOKENS:-8}" \
+  --hidden-dim "${VAPT_HIDDEN_DIM:-16}" \
+  --kernel-size "${VAPT_KERNEL_SIZE:-2}"
+
+bash scripts/evaluate.sh /home/user/checkpoints/cifar100_prompting

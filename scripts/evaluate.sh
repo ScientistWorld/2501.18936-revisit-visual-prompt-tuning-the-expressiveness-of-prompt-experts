@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+RUNS_DIR="${1:-/home/user/checkpoints/cifar100_prompting}"
+python -m eval.score_prompting --runs-dir "$RUNS_DIR" --output /home/user/scoring/scores.json
