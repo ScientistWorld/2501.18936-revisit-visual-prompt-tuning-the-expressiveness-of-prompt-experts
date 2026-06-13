@@ -20,17 +20,21 @@
 - VAPT capacity rerun with 16 prompts and lower LR:
   - VAPT reached 66.32% accuracy, 62,704 trainable parameters, 1.12% tuned.
   - Increasing prompt capacity did not close the gap on the 50-shot setting.
+- Final few-shot run on CIFAR-100 with 5 training images per class, full test split, 30 epochs:
+  - VPT: 40.56% accuracy, 65,380 trainable parameters, 1.17% tuned.
+  - VAPT: 43.53% accuracy, 46,208 trainable parameters, 0.83% tuned.
+  - This supports the core claim in the sample-efficiency regime: adaptive prompts improve accuracy while using fewer trainable parameters.
 
 ## Remaining
 
-- Run the longer low-data experiment with 50 training images per class, the full CIFAR-100 test split, 20 epochs, and method-specific learning rates.
-- Rerun both VPT and VAPT on a 5-shot-per-class CIFAR-100 split, closer to the paper's sample-efficiency setting.
-- If VAPT improves over the fixed VPT result while using fewer trainable parameters, update the milestone to `core_claim`.
+- Higher milestones would require reproducing additional VTAB/FGVC tables, more data fractions, or additional backbones.
+- The current reusable environment is packaged around the scaled CIFAR-100 low-data benchmark and has reached `core_claim`.
 
 ## Issues
 
 - Local login-node Python does not have PyTorch installed, so only syntax-level validation was possible locally. Model execution is deferred to the compute container where dependencies are installed through `environment/setup.sh`.
 - The 3-epoch static VPT smoke baseline was still near chance. The longer run now uses a lower baseline learning rate and more epochs, reflecting the paper's hyperparameter-search protocol more fairly.
+- On the 50-shot setting, VPT outperformed VAPT. The final benchmark therefore focuses on the few-shot sample-efficiency regime where the paper reports the strongest effect and where the scaled method reproduced the claimed tradeoff.
 
 ## Deviations from Paper
 

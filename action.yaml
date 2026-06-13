@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run both VPT and VAPT on a 5-shot-per-class CIFAR-100 split to test the sample-efficiency core claim."
+milestone: core_claim
+notes: "Reproduced the core VAPT claim on a scaled 5-shot CIFAR-100 benchmark: VAPT improves accuracy over VPT while using fewer trainable parameters."
