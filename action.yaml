@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Packaged downloads audited; CIFAR-100 fetch now uses the direct public HTTPS source and validation passes."
+notes: "Core claim reproduction is packaged. Main evaluator now writes all declared benefit, robustness, and parameter-efficiency metrics from completed prediction artifacts; validation passes."

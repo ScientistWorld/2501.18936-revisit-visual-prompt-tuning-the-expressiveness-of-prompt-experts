@@ -10,7 +10,7 @@ Use only the CIFAR-100 data prepared by `scripts/download.sh` and the stratified
 
 ## Evaluation
 
-Write prediction artifacts in the same format consumed by `scripts/evaluate.sh`. Report both benefit and constraint metrics: accuracy, tuned parameter percentage, and trainable parameter count. Do not modify `eval/` to import or special-case a candidate method.
+Write prediction artifacts in the same format consumed by `scripts/evaluate.sh`. Report benefit, robustness, and constraint metrics: accuracy, balanced accuracy, low-quartile class accuracy, class-accuracy standard deviation, tuned parameter percentage, and trainable parameter count. Do not modify `eval/` to import or special-case a candidate method.
 
 ## Compliance Checklist
 
@@ -19,4 +19,4 @@ Write prediction artifacts in the same format consumed by `scripts/evaluate.sh`.
 - [ ] CIFAR-100 split and preprocessing are unchanged
 - [ ] No external labeled training data is used
 - [ ] `scripts/evaluate.sh` runs without importing from `method/`
-- [ ] Scores include accuracy and trainable-parameter metrics
+- [ ] Scores include accuracy, class-balance, and trainable-parameter metrics

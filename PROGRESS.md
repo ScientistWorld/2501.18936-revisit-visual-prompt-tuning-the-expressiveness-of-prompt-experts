@@ -41,6 +41,7 @@
 - The evaluator is method-independent: `eval/score_prompting.py` reads `predictions.json` artifacts and recomputes accuracy from labels and predictions without importing `method/`.
 - `python validate.py --compare` passes, including scoring-schema checks, eval/method separation, and output-based evaluation checks.
 - Existing job artifacts confirm that `scoring/scores.json` comes from completed compute jobs, not paper-number copying or hardcoded scoring.
+- Main `scores.json` now includes the full declared metric set: accuracy, balanced accuracy, low-quartile class accuracy, class-accuracy standard deviation, tuned percentage, trainable parameters, and scored example count.
 
 ## Issues
 

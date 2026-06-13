@@ -2,16 +2,22 @@
   "experiments": {
     "cifar100_low_data_prompting": {
       "results": {
-        "vpt": {
-          "accuracy": 40.56,
-          "tuned_percent": 1.169631235200712,
-          "trainable_params": 65380.0,
-          "num_examples": 10000.0
-        },
         "vapt": {
           "accuracy": 43.53,
+          "balanced_accuracy": 43.53,
+          "low_quartile_class_accuracy": 19.48,
+          "class_accuracy_std": 19.218457274193472,
           "tuned_percent": 0.8294941464367367,
           "trainable_params": 46208.0,
+          "num_examples": 10000.0
+        },
+        "vpt": {
+          "accuracy": 40.56,
+          "balanced_accuracy": 40.56,
+          "low_quartile_class_accuracy": 15.2,
+          "class_accuracy_std": 19.645009544411018,
+          "tuned_percent": 1.169631235200712,
+          "trainable_params": 65380.0,
           "num_examples": 10000.0
         }
       }

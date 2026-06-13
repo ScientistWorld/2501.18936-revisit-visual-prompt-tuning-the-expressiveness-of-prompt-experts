@@ -16,3 +16,7 @@
 ### [2026-06-13 05:49] - core_claim
 - Continuation audit confirmed the implementation is VAPT-specific rather than a surrogate, the evaluator reads saved prediction artifacts without importing `method/`, and `python validate.py --compare` passes.
 - The previous `core_claim` remains justified; no additional milestone is claimed because the seed-21 replicate did not support the accuracy side of the claim.
+
+### [2026-06-13 06:09] - core_claim
+- Updated the main evaluator to emit all declared benefit, robustness, and parameter-efficiency metrics from saved prediction artifacts.
+- Regenerated `scoring/scores.json`; VAPT remains ahead of VPT on accuracy, balanced accuracy, low-quartile class accuracy, class-accuracy standard deviation, tuned percentage, and trainable parameter count for the completed seed-13 run.
