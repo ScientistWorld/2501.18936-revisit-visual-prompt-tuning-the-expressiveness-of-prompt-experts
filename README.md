@@ -21,7 +21,7 @@ The paper studies how to adapt pretrained vision transformers to downstream imag
 
 ## Research Question
 
-The task is parameter-efficient adaptation of a pretrained vision transformer to downstream image classification tasks. A solution should improve target-task accuracy while keeping the pretrained backbone frozen and training only a small number of additional parameters plus the classification head.
+The task is parameter-efficient adaptation of a pretrained image-classification backbone to downstream classification tasks. A solution should improve target-task accuracy while keeping the pretrained backbone frozen and training only a small number of task-specific parameters plus the classification head.
 
 ## Why It Matters
 
@@ -29,7 +29,7 @@ Full fine-tuning of large vision backbones is expensive and stores a separate fu
 
 ## Success Criteria
 
-A successful method should achieve higher classification accuracy than a static prompt-tuning baseline under the same frozen-backbone setting, while maintaining a low fraction of trainable parameters. The evaluation must report both task accuracy and trainable-parameter overhead.
+A successful method should achieve higher classification accuracy than the provided frozen-backbone adaptation baseline while maintaining a low fraction of trainable parameters. The evaluation must report both task accuracy and trainable-parameter overhead.
 
 ---
 
@@ -60,18 +60,21 @@ The paper equations present the final feature projector as a two-layer ReLU MLP.
 ## Metrics
 
 - **Accuracy**: fraction of correct top-1 predictions on the held-out test split; higher is better.
+- **Balanced accuracy**: unweighted mean of per-class accuracy; higher is better.
+- **Low-quartile class accuracy**: mean accuracy over the weakest quarter of classes; higher is better.
+- **Class-accuracy standard deviation**: spread of per-class accuracies; lower is better.
 - **Tuned percent**: percentage of total model parameters that are trainable for the target task; lower is better when accuracy is comparable.
 - **Trainable parameters**: absolute number of trainable parameters; lower is better when accuracy is comparable.
 
 ## Baselines and Targets
 
-The main baseline is static visual prompt tuning with a frozen pretrained vision transformer and a trainable classification head. The target is to exceed this baseline's accuracy while using fewer trainable prompt parameters. The paper reports that its proposed method improves average accuracy over static prompt tuning on VTAB while reducing tuned parameter percentage from roughly 0.73% to 0.36% for ViT-B/16.
+The main comparison is against the provided parameter-efficient frozen-backbone baseline with the same data, preprocessing, and classifier-head training. The target is to exceed this baseline's accuracy while using fewer task-specific trainable parameters.
 
-This reproduction uses a scaled benchmark on CIFAR-100 with a smaller DeiT-Tiny backbone because it can be trained within the available budget. The paper's reported VTAB numbers are kept in `scoring/reference.json` as reference targets, while `scoring/scores.json` contains only numbers produced by the reproduction run.
+This reproduction uses a scaled benchmark on CIFAR-100 with a smaller pretrained backbone because it can be trained within the available budget. The paper's reported large-scale numbers are kept in `scoring/reference.json` as context, while `scoring/scores.json` contains only numbers produced by the reproduction run.
 
 ## Evaluation Protocol
 
-Run the baseline and candidate method on the same CIFAR-100 stratified train/test subsets, using the same pretrained backbone, image preprocessing, optimizer family, number of epochs, and batch size. The method scripts write prediction artifacts under `checkpoints/cifar100_prompting/`, and `scripts/evaluate.sh` scores those artifacts without importing method code.
+Run the baseline and candidate method on the same CIFAR-100 stratified train/test subsets, using the same pretrained backbone, image preprocessing, optimizer family, number of epochs, and batch size. Candidate runs must write prediction artifacts under a method-specific subdirectory of the run directory, and `scripts/evaluate.sh` scores those artifacts without importing method code.
 
 ---
 
@@ -250,6 +253,37 @@ Run the baseline and candidate method on the same CIFAR-100 stratified train/tes
 ### [2026-06-13 05:49] - core_claim
 - Continuation audit confirmed the implementation is VAPT-specific rather than a surrogate, the evaluator reads saved prediction artifacts without importing `method/`, and `python validate.py --compare` passes.
 - The previous `core_claim` remains justified; no additional milestone is claimed because the seed-21 replicate did not support the accuracy side of the claim.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 6 total (6 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 05:49] - method_runs
+- Implemented the paper's VAPT prompt-expert computation on a frozen DeiT-Tiny backbone: static first-block prompt insertion, adaptive later-block prompts generated by per-block LayerNorm, shared-channel convolution, token-wise spatial projectors, and a shared residual prompt MLP.
+- Smoke-test job `8342e943-3c8` ran VPT and VAPT end-to-end and produced evaluator-compatible prediction artifacts.
+
+### [2026-06-13 05:49] - core_claim
+- Final scaled low-data CIFAR-100 run `0b87151c-1b3` reproduced the core tradeoff: VAPT reached 43.53% accuracy versus VPT at 40.56% while using fewer trainable parameters.
+- Constraint metrics were measured in `scoring/scores.json`: VAPT used 46,208 trainable parameters and 0.83% tuned parameters versus VPT's 65,380 trainable parameters and 1.17% tuned parameters.
+- Extra seed audit `4abef03a-7fc` was mixed, so the milestone is limited to `core_claim` rather than `core_claim_plus`.
+
+### [2026-06-13 05:49] - core_claim
+- Continuation audit confirmed the implementation is VAPT-specific rather than a surrogate, the evaluator reads saved prediction artifacts without importing `method/`, and `python validate.py --compare` passes.
+- The previous `core_claim` remains justified; no additional milestone is claimed because the seed-21 replicate did not support the accuracy side of the claim.
+
+### [2026-06-13 06:09] - core_claim
+- Updated the main evaluator to emit all declared benefit, robustness, and parameter-efficiency metrics from saved prediction artifacts.
+- Regenerated `scoring/scores.json`; VAPT remains ahead of VPT on accuracy, balanced accuracy, low-quartile class accuracy, class-accuracy standard deviation, tuned percentage, and trainable parameter count for the completed seed-13 run.
+
+### [2026-06-13 06:12] - core_claim
+- Final verification confirmed the claimed milestone remains justified, strict problem/evaluation documentation is method-agnostic, and `python validate.py --compare` passes.
+- Documented the scaled-reference limitation and cleaned tracked generated trajectory logs from the repo state.
 
 </details>
 
