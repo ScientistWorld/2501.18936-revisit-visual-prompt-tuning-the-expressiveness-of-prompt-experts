@@ -6,6 +6,16 @@
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Unweighted mean of per-class accuracy on the scored slice; rewards methods that improve broadly across CIFAR-100 classes."
+        },
+        "class_accuracy_std": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Standard deviation of per-class accuracy on the scored slice; penalizes methods that concentrate gains in a narrow subset of classes."
+        },
         "tuned_percent": {"higher_is_better": false, "coefficient": -0.3},
         "trainable_params": {"higher_is_better": false, "coefficient": -0.2},
         "num_examples": {"higher_is_better": true, "coefficient": 0.0}
