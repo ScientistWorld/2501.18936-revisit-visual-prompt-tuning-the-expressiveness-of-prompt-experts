@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Post-job audit complete. Seed 21 replicate was mixed (VAPT fewer params but lower accuracy than VPT), so official scoring remains the validated seed-13 core benchmark. Validation passes and milestone remains core_claim."
+milestone: method_runs
+notes: ""
