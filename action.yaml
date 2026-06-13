@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Rerun VAPT only with 16 adaptive prompts and lr 0.01, reusing the fixed VPT artifact, then evaluate the core claim."
+notes: "Run both VPT and VAPT on a 5-shot-per-class CIFAR-100 split to test the sample-efficiency core claim."

@@ -32,5 +32,10 @@
 - VAPT with 8 prompts reached 67.76% accuracy with 46,208 trainable parameters, so the parameter constraint held but the accuracy benefit did not.
 - Next run increases VAPT prompt capacity while keeping trainable parameters below VPT.
 
+### [2026-06-13 05:42] - method_runs
+- VAPT prompt-capacity job `6f4d62bc-f66` completed successfully.
+- VAPT with 16 prompts reached 66.32% accuracy with 62,704 trainable parameters, still below the 50-shot VPT accuracy.
+- Next run switches to a 5-shot-per-class split to evaluate the paper's sample-efficiency claim under the same VPT vs VAPT procedure.
+
 ## Stop Justification
 - Not stopped.

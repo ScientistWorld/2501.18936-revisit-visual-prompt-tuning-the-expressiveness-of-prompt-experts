@@ -17,11 +17,14 @@
   - VPT: 70.87% accuracy, 65,380 trainable parameters, 1.17% tuned.
   - VAPT with 8 prompts: 67.76% accuracy, 46,208 trainable parameters, 0.83% tuned.
   - This did not support the core claim because accuracy was below VPT, despite satisfying the parameter constraint.
+- VAPT capacity rerun with 16 prompts and lower LR:
+  - VAPT reached 66.32% accuracy, 62,704 trainable parameters, 1.12% tuned.
+  - Increasing prompt capacity did not close the gap on the 50-shot setting.
 
 ## Remaining
 
 - Run the longer low-data experiment with 50 training images per class, the full CIFAR-100 test split, 20 epochs, and method-specific learning rates.
-- Rerun VAPT with 16 adaptive prompts and lower learning rate. This remains below the VPT trainable-parameter count and tests whether the failed 8-prompt setting was under-capacity.
+- Rerun both VPT and VAPT on a 5-shot-per-class CIFAR-100 split, closer to the paper's sample-efficiency setting.
 - If VAPT improves over the fixed VPT result while using fewer trainable parameters, update the milestone to `core_claim`.
 
 ## Issues
