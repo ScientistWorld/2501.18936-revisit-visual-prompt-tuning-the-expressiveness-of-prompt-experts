@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run the longer low-data CIFAR-100 VPT vs VAPT experiment with final method-agnostic scoring for the core claim."
+notes: "Rerun VAPT only with 16 adaptive prompts and lr 0.01, reusing the fixed VPT artifact, then evaluate the core claim."

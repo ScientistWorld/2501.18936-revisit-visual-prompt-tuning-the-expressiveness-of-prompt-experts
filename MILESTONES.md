@@ -26,5 +26,11 @@
 - `scripts/evaluate.sh` produced `scoring/scores.json` from those artifacts without importing from `method/`.
 - Smoke-test scores: VPT 6.2% accuracy with 1.17% tuned parameters; VAPT 57.0% accuracy with 0.83% tuned parameters.
 
+### [2026-06-13 05:35] - method_runs
+- Longer job `1481a767-d73` completed successfully on one GPU.
+- VPT reached 70.87% accuracy with 65,380 trainable parameters on the fuller CIFAR-100 low-data setting.
+- VAPT with 8 prompts reached 67.76% accuracy with 46,208 trainable parameters, so the parameter constraint held but the accuracy benefit did not.
+- Next run increases VAPT prompt capacity while keeping trainable parameters below VPT.
+
 ## Stop Justification
 - Not stopped.

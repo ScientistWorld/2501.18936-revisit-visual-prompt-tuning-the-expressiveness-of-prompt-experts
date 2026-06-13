@@ -18,9 +18,12 @@ export BATCH_SIZE="${BATCH_SIZE:-64}"
 export TRAIN_PER_CLASS="${TRAIN_PER_CLASS:-50}"
 export TEST_PER_CLASS="${TEST_PER_CLASS:-100}"
 export VPT_LR="${VPT_LR:-0.01}"
-export VAPT_LR="${VAPT_LR:-0.03}"
+export VAPT_LR="${VAPT_LR:-0.01}"
+export VAPT_PROMPT_TOKENS="${VAPT_PROMPT_TOKENS:-16}"
 export EVAL_EVERY="${EVAL_EVERY:-5}"
 
-bash scripts/baseline.sh
+if [ "${RUN_BASELINE:-0}" = "1" ]; then
+  bash scripts/baseline.sh
+fi
 bash scripts/method.sh
 bash scripts/evaluate.sh /home/user/checkpoints/cifar100_prompting

@@ -13,11 +13,16 @@
   - VPT: 6.2% accuracy, 65,380 trainable parameters, 1.17% tuned.
   - VAPT: 57.0% accuracy, 46,208 trainable parameters, 0.83% tuned.
 - This establishes `method_runs` and is directionally consistent with the paper's core accuracy/parameter-efficiency claim, but it remains a smoke test. A longer run is needed before claiming `core_claim`.
+- Longer low-data run with 50 training images per class, full CIFAR-100 test split, 20 epochs:
+  - VPT: 70.87% accuracy, 65,380 trainable parameters, 1.17% tuned.
+  - VAPT with 8 prompts: 67.76% accuracy, 46,208 trainable parameters, 0.83% tuned.
+  - This did not support the core claim because accuracy was below VPT, despite satisfying the parameter constraint.
 
 ## Remaining
 
 - Run the longer low-data experiment with 50 training images per class, the full CIFAR-100 test split, 20 epochs, and method-specific learning rates.
-- If VAPT still improves accuracy while using fewer trainable parameters, update the milestone to `core_claim`.
+- Rerun VAPT with 16 adaptive prompts and lower learning rate. This remains below the VPT trainable-parameter count and tests whether the failed 8-prompt setting was under-capacity.
+- If VAPT improves over the fixed VPT result while using fewer trainable parameters, update the milestone to `core_claim`.
 
 ## Issues
 
