@@ -21,7 +21,7 @@ mkdir -p data/downloads/deit_tiny_patch16_224.fb_in1k
 if [ ! -e data/downloads/cifar-100-python ]; then
   mkdir -p data/downloads
   curl -L --fail -o data/downloads/cifar-100-python.tar.gz \
-    https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz
+    https://cave.cs.toronto.edu/kriz/cifar-100-python.tar.gz
   tar -xzf data/downloads/cifar-100-python.tar.gz -C data/downloads
 fi
 
