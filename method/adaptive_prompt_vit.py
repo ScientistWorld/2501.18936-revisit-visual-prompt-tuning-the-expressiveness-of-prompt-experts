@@ -61,6 +61,8 @@ class AdaptivePromptBlock(nn.Module):
 
 
 class ResidualPromptMLP(nn.Module):
+    """Shared feature projector used by the authors' released VAPT code path."""
+
     def __init__(self, embed_dim: int, hidden_dim: int, dropout: float) -> None:
         super().__init__()
         self.fc1 = nn.Linear(embed_dim, hidden_dim, bias=False)
@@ -103,6 +105,8 @@ class PromptedVisionTransformer(nn.Module):
             self.adaptive_blocks = nn.ModuleList()
             self.feature_projector = nn.Identity()
         else:
+            # The released VAPT implementation seeds the first block with static prompts, then
+            # replaces prompts adaptively in later ViT blocks.
             static_depth = max(1, cfg.vpt_depth)
             self.static_prompts = nn.Parameter(torch.empty(static_depth, cfg.prompt_tokens, embed_dim))
             nn.init.uniform_(self.static_prompts, -bound, bound)

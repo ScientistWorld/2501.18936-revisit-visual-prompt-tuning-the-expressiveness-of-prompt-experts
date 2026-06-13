@@ -10,6 +10,8 @@ The pretrained ViT backbone is frozen. Prompt tokens are inserted into transform
 
 For adaptive blocks, VAPT forms prompts from the current image-token sequence. It applies an independent layer normalization, reshapes patch tokens back to the spatial grid, uses a channel-wise spatial convolution whose kernel is shared across channels, projects the resulting spatial features into a fixed number of prompt tokens, and maps those prompt features through a shared lightweight MLP. The generated prompts replace the previous block's prompts before the next transformer block is evaluated. The first block uses static prompts in the released implementation.
 
+The paper equations present the final feature projector as a two-layer ReLU MLP. The released implementation applies this projector residually and starts adaptive prompt generation after an initial static prompt block; this reproduction follows that released implementation detail.
+
 ## Main Claims
 
 - **Primary claim**: input-conditioned prompt experts improve downstream classification accuracy over static visual prompt tuning.

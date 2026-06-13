@@ -4,6 +4,7 @@
 
 - Paper analysis identified VAPT as deep visual prompt tuning where prompts after the first ViT block are regenerated from current image tokens by per-block LayerNorm, a shared-kernel channel-wise convolution, token-wise projectors, and a shared residual MLP feature projector.
 - A compact PyTorch/timm implementation of VPT and VAPT has been added for a scaled CIFAR-100 low-data benchmark. The ViT backbone is frozen and only prompts plus the classifier head are trainable.
+- The authors' public implementation was inspected for fidelity checks; the reproduced first static prompt block and residual prompt MLP match the released code path, while `briefing/method.md` documents the paper-text versus implementation nuance.
 - Download commands for CIFAR-100 and a DeiT-Tiny ImageNet-1K checkpoint were verified and encoded in `scripts/download.sh`.
 - Smoke-test job `8342e943-3c8` ran both VPT and VAPT end-to-end and produced evaluator-compatible prediction artifacts.
 
@@ -34,12 +35,20 @@
 - Higher milestones would require reproducing additional VTAB/FGVC tables, more data fractions, or additional backbones.
 - The current reusable environment is packaged around the scaled CIFAR-100 low-data benchmark and has reached `core_claim`.
 
+## Continuation Audit
+
+- The method code implements the paper's prompt-expert computation directly: frozen ViT backbone, static VPT baseline, adaptive prompt generation from intermediate image tokens, shared-channel convolution, token-wise spatial projection, prompt replacement, and shared residual prompt projector.
+- The evaluator is method-independent: `eval/score_prompting.py` reads `predictions.json` artifacts and recomputes accuracy from labels and predictions without importing `method/`.
+- `python validate.py --compare` passes, including scoring-schema checks, eval/method separation, and output-based evaluation checks.
+- Existing job artifacts confirm that `scoring/scores.json` comes from completed compute jobs, not paper-number copying or hardcoded scoring.
+
 ## Issues
 
 - Local login-node Python does not have PyTorch installed, so only syntax-level validation was possible locally. Model execution is deferred to the compute container where dependencies are installed through `environment/setup.sh`.
 - The 3-epoch static VPT smoke baseline was still near chance. The longer run now uses a lower baseline learning rate and more epochs, reflecting the paper's hyperparameter-search protocol more fairly.
 - On the 50-shot setting, VPT outperformed VAPT. The final benchmark therefore focuses on the few-shot sample-efficiency regime where the paper reports the strongest effect and where the scaled method reproduced the claimed tradeoff.
 - A second 5-shot seed also favored VPT on accuracy. This confirms that the scaled CIFAR-100/DeiT-Tiny benchmark is not robust enough for `core_claim_plus`; the claim is limited to the validated seed-13 core experiment.
+- Section 4 writes the shared feature projector as a non-residual MLP, but the authors' released code applies it residually and uses an initial static prompt block before adaptive prompt generation. The reproduction follows that released implementation detail.
 
 ## Deviations from Paper
 
