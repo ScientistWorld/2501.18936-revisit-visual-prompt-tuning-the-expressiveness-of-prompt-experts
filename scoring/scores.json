@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "cifar100_low_data_prompting": {
+      "results": {
+        "vpt": {
+          "accuracy": 6.2,
+          "tuned_percent": 1.169631235200712,
+          "trainable_params": 65380.0,
+          "num_examples": 1000.0
+        },
+        "vapt": {
+          "accuracy": 57.0,
+          "tuned_percent": 0.8294941464367367,
+          "trainable_params": 46208.0,
+          "num_examples": 1000.0
+        }
+      }
+    }
+  }
+}
