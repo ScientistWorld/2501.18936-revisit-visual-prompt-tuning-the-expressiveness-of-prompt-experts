@@ -30,10 +30,12 @@ def _prediction_paths(runs_dir: str) -> Iterable[str]:
 
 
 def _method_key(path: str, payload: Dict) -> str:
+    if payload.get("method"):
+        return str(payload["method"])
     parent = os.path.basename(os.path.dirname(path))
     if parent and parent != os.path.basename(os.path.abspath(path)):
         return parent
-    return str(payload.get("method", "method"))
+    return "method"
 
 
 def _cifar100_eval_labels(data_root: str, split: Dict, expected_count: int) -> Optional[List[int]]:
@@ -112,10 +114,17 @@ def _classification_metrics(labels: Sequence[int], predictions: Sequence[int], i
             per_class_accuracy.append(100.0 * sum(class_hits) / len(class_hits))
     balanced_accuracy = float(np.mean(per_class_accuracy)) if per_class_accuracy else 0.0
     class_accuracy_std = float(np.std(per_class_accuracy)) if per_class_accuracy else 0.0
+    if per_class_accuracy:
+        sorted_class_accuracy = np.sort(np.asarray(per_class_accuracy, dtype=np.float64))
+        tail_count = max(1, int(np.ceil(0.25 * sorted_class_accuracy.shape[0])))
+        low_quartile_class_accuracy = float(np.mean(sorted_class_accuracy[:tail_count]))
+    else:
+        low_quartile_class_accuracy = 0.0
     return {
         "accuracy": float(accuracy),
         "balanced_accuracy": balanced_accuracy,
         "class_accuracy_std": class_accuracy_std,
+        "low_quartile_class_accuracy": low_quartile_class_accuracy,
         "num_examples": float(len(indices)),
     }
 
@@ -153,6 +162,7 @@ def main() -> None:
             "accuracy": metrics["accuracy"],
             "balanced_accuracy": metrics["balanced_accuracy"],
             "class_accuracy_std": metrics["class_accuracy_std"],
+            "low_quartile_class_accuracy": metrics["low_quartile_class_accuracy"],
             "tuned_percent": float(metrics["tuned_percent"]),
             "trainable_params": float(metrics["trainable_params"]),
             "num_examples": metrics["num_examples"],

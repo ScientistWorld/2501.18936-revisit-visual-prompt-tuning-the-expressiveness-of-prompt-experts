@@ -5,20 +5,41 @@
       "weight": 1.0,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Overall classification accuracy on the scored CIFAR-100 slice."
+        },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.4,
           "description": "Unweighted mean of per-class accuracy on the scored slice; rewards methods that improve broadly across CIFAR-100 classes."
+        },
+        "low_quartile_class_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean accuracy over the weakest quarter of CIFAR-100 classes on the scored slice; catches methods that only improve already-easy classes."
         },
         "class_accuracy_std": {
           "higher_is_better": false,
           "coefficient": -0.1,
           "description": "Standard deviation of per-class accuracy on the scored slice; penalizes methods that concentrate gains in a narrow subset of classes."
         },
-        "tuned_percent": {"higher_is_better": false, "coefficient": -0.3},
-        "trainable_params": {"higher_is_better": false, "coefficient": -0.2},
-        "num_examples": {"higher_is_better": true, "coefficient": 0.0}
+        "tuned_percent": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Percentage of model parameters reported as trainable during target-task adaptation; lower values preserve the paper's parameter-efficiency constraint."
+        },
+        "trainable_params": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Absolute count of trainable parameters reported for target-task adaptation; lower values discourage brute-force improvements."
+        },
+        "num_examples": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of examples included in the scored slice, reported for auditability rather than ranking."
+        }
       },
       "results": {
         "vpt": {
