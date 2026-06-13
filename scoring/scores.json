@@ -15,22 +15,6 @@
           "num_examples": 10000.0
         }
       }
-    },
-    "cifar100_low_data_prompting_seed21": {
-      "results": {
-        "vpt": {
-          "accuracy": 43.78,
-          "tuned_percent": 1.169631235200712,
-          "trainable_params": 65380.0,
-          "num_examples": 10000.0
-        },
-        "vapt": {
-          "accuracy": 42.31,
-          "tuned_percent": 0.8294941464367367,
-          "trainable_params": 46208.0,
-          "num_examples": 10000.0
-        }
-      }
     }
   }
 }

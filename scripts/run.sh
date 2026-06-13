@@ -22,7 +22,7 @@ export VAPT_LR="${VAPT_LR:-0.03}"
 export VAPT_PROMPT_TOKENS="${VAPT_PROMPT_TOKENS:-8}"
 export EVAL_EVERY="${EVAL_EVERY:-5}"
 
-if [ "${RUN_MAIN:-0}" = "1" ]; then
+if [ "${RUN_MAIN:-1}" = "1" ]; then
   if [ "${RUN_BASELINE:-1}" = "1" ]; then
     bash scripts/baseline.sh
   fi
@@ -30,7 +30,7 @@ if [ "${RUN_MAIN:-0}" = "1" ]; then
   bash scripts/evaluate.sh /home/user/checkpoints/cifar100_prompting
 fi
 
-if [ "${RUN_EXTRA_SEED:-1}" = "1" ]; then
+if [ "${RUN_EXTRA_SEED:-0}" = "1" ]; then
   export SEED="${EXTRA_SEED:-21}"
   export OUTPUT_ROOT="/home/user/checkpoints/cifar100_prompting_seed${SEED}"
   export EXPERIMENT_NAME="cifar100_low_data_prompting_seed${SEED}"

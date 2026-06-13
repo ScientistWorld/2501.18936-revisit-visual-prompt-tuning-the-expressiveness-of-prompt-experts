@@ -12,3 +12,7 @@
 - Ran the scaled CIFAR-100 low-data benchmark with the same frozen DeiT-Tiny backbone for VPT and VAPT.
 - Reproduced the central claim in the few-shot setting: VAPT reached 43.53% accuracy versus 40.56% for VPT, while using fewer trainable parameters (46,208 versus 65,380).
 - Packaged reusable scripts, evaluation, scoring targets, constraints, and reproducibility documentation.
+
+### [2026-06-13 05:44] - core_claim
+- Audited the implementation and confirmed it is the paper's VAPT algorithm rather than a surrogate.
+- Ran an additional 5-shot seed-21 replicate. VAPT kept the parameter-count advantage but scored below VPT on accuracy, so the milestone remains `core_claim` and is not promoted to `core_claim_plus`.

@@ -24,6 +24,10 @@
   - VPT: 40.56% accuracy, 65,380 trainable parameters, 1.17% tuned.
   - VAPT: 43.53% accuracy, 46,208 trainable parameters, 0.83% tuned.
   - This supports the core claim in the sample-efficiency regime: adaptive prompts improve accuracy while using fewer trainable parameters.
+- Additional audit replicate with the same 5-shot protocol but seed 21:
+  - VPT: 43.78% accuracy, 65,380 trainable parameters, 1.17% tuned.
+  - VAPT: 42.31% accuracy, 46,208 trainable parameters, 0.83% tuned.
+  - This replicate preserves the parameter-efficiency constraint but does not improve accuracy, so it is documented as mixed exploratory evidence and is not used to claim `core_claim_plus`.
 
 ## Remaining
 
@@ -35,6 +39,7 @@
 - Local login-node Python does not have PyTorch installed, so only syntax-level validation was possible locally. Model execution is deferred to the compute container where dependencies are installed through `environment/setup.sh`.
 - The 3-epoch static VPT smoke baseline was still near chance. The longer run now uses a lower baseline learning rate and more epochs, reflecting the paper's hyperparameter-search protocol more fairly.
 - On the 50-shot setting, VPT outperformed VAPT. The final benchmark therefore focuses on the few-shot sample-efficiency regime where the paper reports the strongest effect and where the scaled method reproduced the claimed tradeoff.
+- A second 5-shot seed also favored VPT on accuracy. This confirms that the scaled CIFAR-100/DeiT-Tiny benchmark is not robust enough for `core_claim_plus`; the claim is limited to the validated seed-13 core experiment.
 
 ## Deviations from Paper
 
