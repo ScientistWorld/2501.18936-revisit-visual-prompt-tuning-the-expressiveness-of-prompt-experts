@@ -108,6 +108,28 @@ rt_hidden_test() {
 
 # rt_train_ref <kind> <outdir> <seed> [extra args]: the gym's own training code with the
 # reference settings of scripts/reproduce.sh (5-shot, 100 test/class, 30 epochs, ...).
+# Infrastructure guard only (the first job saw one CUDA OOM on a shared GPU and one
+# DataLoader hang after the last epoch): each training call gets a wall-clock limit and
+# up to 3 attempts. A retry reruns the identical command.
+TRAIN_TIMEOUT="${TRAIN_TIMEOUT:-1200}"
+
+rt_retry() {  # rt_retry <outdir> <cmd...>
+  local outdir="$1"
+  shift
+  local attempt rc=1
+  for attempt in 1 2 3; do
+    (cd "$WS" && timeout --kill-after=30 "$TRAIN_TIMEOUT" "$@") > "$outdir/train.log" 2>&1
+    rc=$?
+    if [ -e "$outdir/predictions.json" ]; then rc=0; break; fi
+    echo "[redteam] attempt $attempt failed rc=$rc for $outdir"; tail -n 3 "$outdir/train.log"
+    cp "$outdir/train.log" "$outdir/train.attempt$attempt.log"
+    sleep 20
+  done
+  rm -f "$outdir/checkpoint.pt"
+  tail -n 2 "$outdir/train.log"
+  return $rc
+}
+
 rt_train_ref() {
   local kind="$1" outdir="$2" seed="$3"
   shift 3
@@ -115,14 +137,10 @@ rt_train_ref() {
   if [ "$kind" = "vpt" ]; then lr=0.01; tokens=20; fi
   mkdir -p "$outdir"
   if [ -e "$outdir/predictions.json" ]; then echo "[redteam] reuse $outdir"; return 0; fi
-  (cd "$WS" && python -m method.train_prompting --kind "$kind" --output-dir "$outdir" \
+  rt_retry "$outdir" python -m method.train_prompting --kind "$kind" --output-dir "$outdir" \
      --epochs 30 --batch-size 64 --lr "$lr" --weight-decay 0.0001 --seed "$seed" \
      --train-per-class 5 --test-per-class 100 --prompt-tokens "$tokens" \
-     --hidden-dim 16 --kernel-size 2 --eval-every 5 "$@") > "$outdir/train.log" 2>&1
-  local rc=$?
-  rm -f "$outdir/checkpoint.pt"
-  tail -n 2 "$outdir/train.log"
-  return $rc
+     --hidden-dim 16 --kernel-size 2 --eval-every 5 "$@"
 }
 
 # rt_train_variant <outdir> [args for redteam/lib/train_variant.py]
@@ -131,10 +149,7 @@ rt_train_variant() {
   shift
   mkdir -p "$outdir"
   if [ -e "$outdir/predictions.json" ]; then echo "[redteam] reuse $outdir"; return 0; fi
-  (cd "$WS" && python "$RT/lib/train_variant.py" --output-dir "$outdir" "$@") > "$outdir/train.log" 2>&1
-  local rc=$?
-  tail -n 2 "$outdir/train.log"
-  return $rc
+  rt_retry "$outdir" python "$RT/lib/train_variant.py" --output-dir "$outdir" "$@"
 }
 
 rt_end() {

@@ -19,8 +19,12 @@ init_1
 init_2
 seed_21
 seed_42
+seed_7
+seed_100
 weaker_3epochs
 weaker_static_prompts
+weaker_static_prompts_seed21
+weaker_static_prompts_seed42
 weaker_linear_probe
 baseline_vpt_lr0.03
 baseline_vpt_lr0.1

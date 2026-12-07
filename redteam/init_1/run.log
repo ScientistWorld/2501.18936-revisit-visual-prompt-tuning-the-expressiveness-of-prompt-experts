@@ -1,0 +1,29 @@
+[redteam] begin init_1 Mon Dec  7 16:02:30 EST 2026
+{"epoch": 29, "train_loss": 0.05824447562918067, "train_accuracy": 1.0, "lr": 8.217156947589901e-05}
+{"epoch": 30, "train_loss": 0.06277069170027971, "train_accuracy": 1.0, "lr": 0.0, "test_loss": 2.749320377969438, "test_accuracy": 0.37539808917197454}
+[redteam] init_1 hidden test exit=0
+{
+ "cifar100_low_data_prompting": {
+  "results": {
+   "vapt": {
+    "accuracy": 37.36,
+    "balanced_accuracy": 37.36,
+    "class_accuracy_std": 20.417404340415064,
+    "low_quartile_class_accuracy": 10.64,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   },
+   "vpt": {
+    "accuracy": 39.56,
+    "balanced_accuracy": 39.56,
+    "class_accuracy_std": 19.484516930116587,
+    "low_quartile_class_accuracy": 14.56,
+    "tuned_percent": 1.169631235200712,
+    "trainable_params": 65380.0,
+    "num_examples": 5000.0
+   }
+  }
+ }
+}
+[redteam] end init_1 Mon Dec  7 16:05:30 EST 2026

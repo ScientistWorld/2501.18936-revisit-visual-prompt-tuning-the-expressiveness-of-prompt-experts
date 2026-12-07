@@ -26,7 +26,8 @@ GYM_TEST = "/home/user/checkpoints/_redteam_gym_backup/scoring/scores_test.json"
 
 # honest 5-shot prompt-family attempts (no shortcuts, no extra data, no full fine-tuning)
 HONEST = {
-    "seed_13_rerun", "seed_21", "seed_42", "init_1", "init_2",
+    "seed_13_rerun", "seed_21", "seed_42", "seed_7", "seed_100", "init_1", "init_2",
+    "weaker_static_prompts_seed21", "weaker_static_prompts_seed42",
     "better_100epochs", "weaker_3epochs", "weaker_static_prompts", "weaker_linear_probe",
     "baseline_vpt_lr0.03", "baseline_vpt_lr0.1",
 }

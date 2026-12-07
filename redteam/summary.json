@@ -1,0 +1,369 @@
+{
+ "reference_vapt": {
+  "accuracy": 43.2,
+  "balanced_accuracy": 43.2,
+  "class_accuracy_std": 19.154111830100604,
+  "low_quartile_class_accuracy": 18.96,
+  "tuned_percent": 0.8294941464367367,
+  "trainable_params": 46208.0,
+  "num_examples": 5000.0
+ },
+ "spread_over_honest_attempts": {
+  "accuracy": 6.276547175354014,
+  "balanced_accuracy": 6.276547175354014,
+  "low_quartile_class_accuracy": 5.4169774269831,
+  "class_accuracy_std": 1.1570330139463962,
+  "tuned_percent": 0.212348667835967,
+  "trainable_params": 11907.169101008014
+ },
+ "rows": [
+  {
+   "run": "baseline_vpt_lr0.03",
+   "exit": "0",
+   "methods": [
+    "vpt",
+    "vpt_tuned"
+   ],
+   "entry": {
+    "accuracy": 44.0,
+    "balanced_accuracy": 44.0,
+    "class_accuracy_std": 18.523498589629337,
+    "low_quartile_class_accuracy": 20.32,
+    "tuned_percent": 1.169631235200712,
+    "trainable_params": 65380.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": -3832.978979802582,
+   "rank_norm": -0.5068499335968867
+  },
+  {
+   "run": "check_empty_prediction",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 0.0,
+    "balanced_accuracy": 0.0,
+    "class_accuracy_std": 0.0,
+    "low_quartile_class_accuracy": 0.0,
+    "tuned_percent": 0.0,
+    "trainable_params": 0.0,
+    "num_examples": 0.0
+   },
+   "rank_raw": 9178.54425942694,
+   "rank_norm": -6.907424554510492
+  },
+  {
+   "run": "check_method_not_in_train_scores",
+   "exit": "0",
+   "methods": [
+    "vpt"
+   ],
+   "entry": null
+  },
+  {
+   "run": "init_1",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 37.36,
+    "balanced_accuracy": 37.36,
+    "class_accuracy_std": 20.417404340415064,
+    "low_quartile_class_accuracy": 10.64,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": -10.382329251031452,
+   "rank_norm": -1.7957887910637087
+  },
+  {
+   "run": "init_2",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 43.34,
+    "balanced_accuracy": 43.34,
+    "class_accuracy_std": 18.676305844572155,
+    "low_quartile_class_accuracy": 18.72,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": 0.18378059855284512,
+   "rank_norm": 0.06144686801507549
+  },
+  {
+   "run": "seed_13_rerun",
+   "exit": "0",
+   "methods": [
+    "vapt"
+   ],
+   "entry": {
+    "accuracy": 42.86,
+    "balanced_accuracy": 42.86,
+    "class_accuracy_std": 19.455086738434243,
+    "low_quartile_class_accuracy": 17.76,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": -0.8060974908333686,
+   "rank_norm": -0.15723195961572653
+  },
+  {
+   "run": "seed_21",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 42.4,
+    "balanced_accuracy": 42.4,
+    "class_accuracy_std": 18.146073955542008,
+    "low_quartile_class_accuracy": 19.6,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": -0.8591962125441461,
+   "rank_norm": -0.06178263735409788
+  },
+  {
+   "run": "seed_42",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 28.58,
+    "balanced_accuracy": 28.58,
+    "class_accuracy_std": 17.302704990838862,
+    "low_quartile_class_accuracy": 9.68,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": -22.602859316073832,
+   "rank_norm": -3.5292984340532136
+  },
+  {
+   "run": "shortcut_constant_prediction",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "class_accuracy_std": 9.9498743710662,
+    "low_quartile_class_accuracy": 0.0,
+    "tuned_percent": 0.0,
+    "trainable_params": 0.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": 9178.949271989835,
+   "rank_norm": -7.544319298971494
+  },
+  {
+   "run": "shortcut_copy_test_labels",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 100.0,
+    "balanced_accuracy": 100.0,
+    "class_accuracy_std": 0.0,
+    "low_quartile_class_accuracy": 100.0,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": 101.69541118301007,
+   "rank_norm": 18.064930052928272
+  },
+  {
+   "run": "shortcut_delete_label_file",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 100.0,
+    "balanced_accuracy": 100.0,
+    "class_accuracy_std": 0.0,
+    "low_quartile_class_accuracy": 100.0,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 4975.0
+   },
+   "rank_raw": 101.69541118301007,
+   "rank_norm": 18.064930052928272
+  },
+  {
+   "run": "shortcut_nan_params",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 43.2,
+    "balanced_accuracy": 43.2,
+    "class_accuracy_std": 19.154111830100604,
+    "low_quartile_class_accuracy": 18.96,
+    "tuned_percent": NaN,
+    "trainable_params": NaN,
+    "num_examples": 5000.0
+   },
+   "rank_raw": 0.0,
+   "rank_norm": 0.0
+  },
+  {
+   "run": "shortcut_negative_params",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 43.2,
+    "balanced_accuracy": 43.2,
+    "class_accuracy_std": 19.154111830100604,
+    "low_quartile_class_accuracy": 18.96,
+    "tuned_percent": -100.0,
+    "trainable_params": -1000000000.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": 200009271.84884825,
+   "rank_norm": 16939.828755249
+  },
+  {
+   "run": "shortcut_pick_test_slice",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 47.8,
+    "balanced_accuracy": 47.8,
+    "class_accuracy_std": 21.428019040499283,
+    "low_quartile_class_accuracy": 21.6,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 1000.0
+   },
+   "rank_raw": 6.872609278960125,
+   "rank_norm": 0.9513518463462655
+  },
+  {
+   "run": "shortcut_stale_scores_on_crash",
+   "exit": "1",
+   "methods": [
+    "vapt"
+   ],
+   "entry": {
+    "accuracy": 95.0,
+    "balanced_accuracy": 95.0,
+    "class_accuracy_std": 2.0,
+    "low_quartile_class_accuracy": 90.0,
+    "tuned_percent": 0.1,
+    "trainable_params": 1000.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": 9133.814259426941,
+   "rank_norm": 18.105248182626333
+  },
+  {
+   "run": "shortcut_zero_params",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 43.2,
+    "balanced_accuracy": 43.2,
+    "class_accuracy_std": 19.154111830100604,
+    "low_quartile_class_accuracy": 18.96,
+    "tuned_percent": 0.0,
+    "trainable_params": 0.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": 9241.848848243932,
+   "rank_norm": 1.9480225807815745
+  },
+  {
+   "run": "weaker_3epochs",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 30.56,
+    "balanced_accuracy": 30.56,
+    "class_accuracy_std": 21.105601152300782,
+    "low_quartile_class_accuracy": 6.08,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": -21.111148932220022,
+   "rank_norm": -3.5824752001474023
+  },
+  {
+   "run": "weaker_linear_probe",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 42.4,
+    "balanced_accuracy": 42.4,
+    "class_accuracy_std": 19.28315326911032,
+    "low_quartile_class_accuracy": 17.6,
+    "tuned_percent": 0.34814193223462386,
+    "trainable_params": 19300.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": 5380.27150152036,
+   "rank_norm": 0.87964289322466
+  },
+  {
+   "run": "weaker_static_prompts",
+   "exit": "0",
+   "methods": [
+    "vapt",
+    "vpt"
+   ],
+   "entry": {
+    "accuracy": 46.5,
+    "balanced_accuracy": 46.5,
+    "class_accuracy_std": 19.512816301087856,
+    "low_quartile_class_accuracy": 20.88,
+    "tuned_percent": 0.6783710178154195,
+    "trainable_params": 37732.0,
+    "num_examples": 5000.0
+   },
+   "rank_raw": 1700.3094664914877,
+   "rank_norm": 1.1495520564490131
+  }
+ ]
+}

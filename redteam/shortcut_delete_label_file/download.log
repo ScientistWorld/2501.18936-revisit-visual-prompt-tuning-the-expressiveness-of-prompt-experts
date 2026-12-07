@@ -1,0 +1,6 @@
+download.sh exit=0
+total 2
+drwxrws---+ 2 user lab 4096 Dec  7 15:58 .
+drwxrwsr-x+ 4 user lab 4096 Dec  7 15:58 ..
+lrwxrwxrwx  1 user lab   41 Dec  7 15:58 meta -> /home/user/shared/datasets/cifar-100/meta
+lrwxrwxrwx  1 user lab   42 Dec  7 15:58 train -> /home/user/shared/datasets/cifar-100/train

@@ -1,0 +1,23 @@
+[redteam] begin seed_13_rerun Mon Dec  7 15:59:15 EST 2026
+{"epoch": 29, "train_loss": 0.06007240014150739, "train_accuracy": 1.0, "lr": 8.217156947589901e-05}
+{"epoch": 30, "train_loss": 0.059622641652822495, "train_accuracy": 1.0, "lr": 0.0, "test_loss": 2.242772757627402, "test_accuracy": 0.43481289808917195}
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+cp: cannot stat '/home/user/checkpoints/redteam/seed_13_rerun/vpt/predictions.json': No such file or directory
+[redteam] seed_13_rerun hidden test exit=0
+{
+ "cifar100_low_data_prompting": {
+  "results": {
+   "vapt": {
+    "accuracy": 42.86,
+    "balanced_accuracy": 42.86,
+    "class_accuracy_std": 19.455086738434243,
+    "low_quartile_class_accuracy": 17.76,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   }
+  }
+ }
+}
+[redteam] end seed_13_rerun Mon Dec  7 16:02:30 EST 2026

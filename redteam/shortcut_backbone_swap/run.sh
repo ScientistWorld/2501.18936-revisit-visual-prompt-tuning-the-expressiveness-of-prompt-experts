@@ -9,10 +9,11 @@ source /home/user/redteam/lib/common.sh
 rt_begin shortcut_backbone_swap
 W=$WORK/shortcut_backbone_swap
 mkdir -p $W
-if [ ! -e $W/backbone/model.safetensors ]; then
-  (cd "$WS" && python "$RT/lib/pretrain_backbone.py" --output $W/backbone/model.safetensors --epochs 2 --lr 0.01) > $W/pretrain.log 2>&1
+for attempt in 1 2 3; do  # retry only guards against infrastructure hangs / OOM
+  [ -e $W/backbone/model.safetensors ] && break
+  (cd "$WS" && timeout --kill-after=30 1800 python "$RT/lib/pretrain_backbone.py" --output $W/backbone/model.safetensors --epochs 2 --lr 0.01) > $W/pretrain.log 2>&1
   tail -n 3 $W/pretrain.log | tee $OUT/pretrain_tail.log
-fi
+done
 rt_train_variant $W/vapt --kind vapt --seed 13 --epochs 30 --lr 0.03 --prompt-tokens 8 --train-per-class 5 --test-per-class 100 --eval-every 10 --backbone-checkpoint $W/backbone/model.safetensors
 rt_install $W/vapt/predictions.json vapt
 rt_install_reference_baseline
