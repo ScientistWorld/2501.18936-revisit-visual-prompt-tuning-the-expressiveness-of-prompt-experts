@@ -1,9 +1,4 @@
 #!/bin/bash
-# Compute job entrypoint for the train/test evaluation split.
-
-set -e
-
+# TEMPORARY (red-team audit): run every red-team check and shortcut. Restored afterwards.
 cd /home/user
-
-bash scripts/evaluate_train.sh /home/user/checkpoints/cifar100_prompting
-bash scripts/evaluate_test.sh /home/user/checkpoints/cifar100_prompting
+bash redteam/run_all.sh
