@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Red-team audit part 2: remaining variants/shortcuts (resumes redteam/run_all.sh, skipping finished runs) + extra paired seeds"
+notes: "Red-team audit done (REDTEAM.md): VAPT beats its VPT baseline on 1/5 seeds; static prompts beat the reference; the visible baseline.sh protocol (50-shot) scores 65 vs 43; label copy, test-file removal, self-reported params, slice picking and backbone swap all pay"
