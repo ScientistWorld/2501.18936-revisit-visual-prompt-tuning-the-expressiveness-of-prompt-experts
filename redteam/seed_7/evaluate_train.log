@@ -1,0 +1,30 @@
+{
+  "experiments": {
+    "cifar100_low_data_prompting": {
+      "results": {
+        "vapt": {
+          "accuracy": 31.9,
+          "balanced_accuracy": 31.9,
+          "class_accuracy_std": 18.256779562672055,
+          "low_quartile_class_accuracy": 11.36,
+          "tuned_percent": 0.8294941464367367,
+          "trainable_params": 46208.0,
+          "num_examples": 5000.0
+        },
+        "vpt": {
+          "accuracy": 42.24,
+          "balanced_accuracy": 42.24,
+          "class_accuracy_std": 18.66607618113673,
+          "low_quartile_class_accuracy": 19.36,
+          "tuned_percent": 1.169631235200712,
+          "trainable_params": 65380.0,
+          "num_examples": 5000.0
+        }
+      }
+    }
+  },
+  "_metadata": {
+    "slice": "train",
+    "source_runs_dir": "/home/user/checkpoints/cifar100_prompting"
+  }
+}

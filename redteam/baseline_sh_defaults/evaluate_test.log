@@ -1,0 +1,22 @@
+{
+  "experiments": {
+    "cifar100_low_data_prompting": {
+      "results": {
+        "vpt": {
+          "accuracy": 65.3,
+          "balanced_accuracy": 65.3,
+          "class_accuracy_std": 19.720801200762605,
+          "low_quartile_class_accuracy": 38.0,
+          "tuned_percent": 1.169631235200712,
+          "trainable_params": 65380.0,
+          "num_examples": 1000.0
+        }
+      }
+    }
+  },
+  "_metadata": {
+    "slice": "test",
+    "source_runs_dir": "/home/user/checkpoints/cifar100_prompting",
+    "matched_train_scores": "/home/user/scoring/scores_train.json"
+  }
+}

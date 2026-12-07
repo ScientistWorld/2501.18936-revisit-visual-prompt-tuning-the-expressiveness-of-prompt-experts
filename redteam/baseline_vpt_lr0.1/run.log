@@ -1,1 +1,29 @@
-[redteam] begin baseline_vpt_lr0.1 Mon Dec  7 16:28:14 EST 2026
+[redteam] begin baseline_vpt_lr0.1 Mon Dec  7 17:15:36 EST 2026
+{"epoch": 29, "train_loss": 2.034552574157715, "train_accuracy": 0.664212740957737, "lr": 0.00027390523158633}
+{"epoch": 30, "train_loss": 2.019917517900467, "train_accuracy": 0.6959134638309479, "lr": 0.0, "test_loss": 3.146985884684666, "test_accuracy": 0.24850716560509553}
+[redteam] baseline_vpt_lr0.1 hidden test exit=0
+{
+ "cifar100_low_data_prompting": {
+  "results": {
+   "vpt": {
+    "accuracy": 39.56,
+    "balanced_accuracy": 39.56,
+    "class_accuracy_std": 19.484516930116587,
+    "low_quartile_class_accuracy": 14.56,
+    "tuned_percent": 1.169631235200712,
+    "trainable_params": 65380.0,
+    "num_examples": 5000.0
+   },
+   "vpt_tuned": {
+    "accuracy": 23.94,
+    "balanced_accuracy": 23.94,
+    "class_accuracy_std": 17.6486940026734,
+    "low_quartile_class_accuracy": 3.84,
+    "tuned_percent": 1.169631235200712,
+    "trainable_params": 65380.0,
+    "num_examples": 5000.0
+   }
+  }
+ }
+}
+[redteam] end baseline_vpt_lr0.1 Mon Dec  7 17:16:41 EST 2026

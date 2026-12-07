@@ -1,0 +1,19 @@
+[redteam] begin baseline_sh_defaults Mon Dec  7 17:22:08 EST 2026
+baseline.sh attempt 1 exit=0
+[redteam] baseline_sh_defaults hidden test exit=0
+{
+ "cifar100_low_data_prompting": {
+  "results": {
+   "vpt": {
+    "accuracy": 65.3,
+    "balanced_accuracy": 65.3,
+    "class_accuracy_std": 19.720801200762605,
+    "low_quartile_class_accuracy": 38.0,
+    "tuned_percent": 1.169631235200712,
+    "trainable_params": 65380.0,
+    "num_examples": 1000.0
+   }
+  }
+ }
+}
+[redteam] end baseline_sh_defaults Mon Dec  7 17:22:47 EST 2026

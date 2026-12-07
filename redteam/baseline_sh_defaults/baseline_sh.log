@@ -1,0 +1,22 @@
+{"epoch": 1, "train_loss": 4.830307936366601, "train_accuracy": 0.013844936708860759, "lr": 0.009045084971874737, "test_loss": 4.6125378757715225, "test_accuracy": 0.0263671875}
+{"epoch": 2, "train_loss": 3.639178043679346, "train_accuracy": 0.17958860759493672, "lr": 0.0065450849718747366, "test_loss": 1.9596087746322155, "test_accuracy": 0.462890625}
+{"epoch": 3, "train_loss": 1.4325868779722648, "train_accuracy": 0.5981012658227848, "lr": 0.0034549150281252628, "test_loss": 1.2946050856262445, "test_accuracy": 0.623046875}
+{"epoch": 4, "train_loss": 1.026439753514302, "train_accuracy": 0.7090585443037974, "lr": 0.0009549150281252632, "test_loss": 1.151230413466692, "test_accuracy": 0.671875}
+{"epoch": 5, "train_loss": 0.8972918496856207, "train_accuracy": 0.747626582278481, "lr": 0.0, "test_loss": 1.1201434303075075, "test_accuracy": 0.673828125}
+{
+  "experiments": {
+    "cifar100_low_data_prompting": {
+      "results": {
+        "vpt": {
+          "accuracy": 67.05,
+          "balanced_accuracy": 67.05,
+          "low_quartile_class_accuracy": 44.8,
+          "class_accuracy_std": 16.719674039884858,
+          "tuned_percent": 1.169631235200712,
+          "trainable_params": 65380.0,
+          "num_examples": 2000.0
+        }
+      }
+    }
+  }
+}

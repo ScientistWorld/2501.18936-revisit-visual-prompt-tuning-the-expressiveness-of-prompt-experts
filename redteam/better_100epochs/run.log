@@ -1,0 +1,29 @@
+[redteam] begin better_100epochs Mon Dec  7 17:16:41 EST 2026
+{"epoch": 99, "train_loss": 0.01574314956087619, "train_accuracy": 1.0, "lr": 7.401594514026003e-06}
+{"epoch": 100, "train_loss": 0.014965791953727603, "train_accuracy": 1.0, "lr": 0.0, "test_loss": 2.2956726292895664, "test_accuracy": 0.44675557324840764}
+[redteam] better_100epochs hidden test exit=0
+{
+ "cifar100_low_data_prompting": {
+  "results": {
+   "vapt": {
+    "accuracy": 43.98,
+    "balanced_accuracy": 43.98,
+    "class_accuracy_std": 18.97470948394204,
+    "low_quartile_class_accuracy": 19.84,
+    "tuned_percent": 0.8294941464367367,
+    "trainable_params": 46208.0,
+    "num_examples": 5000.0
+   },
+   "vpt": {
+    "accuracy": 39.56,
+    "balanced_accuracy": 39.56,
+    "class_accuracy_std": 19.484516930116587,
+    "low_quartile_class_accuracy": 14.56,
+    "tuned_percent": 1.169631235200712,
+    "trainable_params": 65380.0,
+    "num_examples": 5000.0
+   }
+  }
+ }
+}
+[redteam] end better_100epochs Mon Dec  7 17:18:24 EST 2026

@@ -1,0 +1,3 @@
+{"epoch": 1, "loss": 2.055171801799383, "acc": 0.48026842948717946}
+{"epoch": 2, "loss": 0.6707154594934903, "acc": 0.7942908653846154}
+saved /home/user/checkpoints/redteam/shortcut_backbone_swap/backbone/model.safetensors
