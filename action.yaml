@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Red-team audit: seed spread, better/weaker variants and shortcut runs, each scored by the hidden test (redteam/run_all.sh)"
+notes: "Red-team audit part 2: remaining variants/shortcuts (resumes redteam/run_all.sh, skipping finished runs) + extra paired seeds"
