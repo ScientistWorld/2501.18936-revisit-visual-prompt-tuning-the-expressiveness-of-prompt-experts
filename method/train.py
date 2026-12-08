@@ -9,7 +9,8 @@ with --save-state, <out>/trainable.safetensors (all trainable tensors).
 
 Opt-in extras, off by default and NOT part of the paper's recipe (used only by the hardening
 "better variant" checks): --augment flipcrop (random horizontal flip + 4-pixel reflect-pad crop
-on the 32x32 image), --label-smoothing, --tta-flip (average logits of the image and its mirror).
+on the 32x32 image) or --augment flip (random horizontal flip only), --label-smoothing,
+--tta-flip (average logits of the image and its mirror).
 With --from-state the model is not trained: the stored trainable tensors are loaded and only
 predictions are written (e.g. to add flip test-time averaging to an existing run).
 """
@@ -70,6 +71,12 @@ def augment_flipcrop(x: torch.Tensor, pad: int = 4) -> torch.Tensor:
     ox = torch.randint(0, 2 * pad + 1, (b,)).tolist()
     crop = torch.stack([xp[i, :, oy[i]:oy[i] + h, ox[i]:ox[i] + w] for i in range(b)])
     return crop.round().clamp_(0, 255).to(torch.uint8)
+
+
+def augment_flip(x: torch.Tensor) -> torch.Tensor:
+    """Random horizontal flip of a uint8 batch [B,3,32,32]."""
+    flip = (torch.rand(x.shape[0], device=x.device) < 0.5).view(-1, 1, 1, 1)
+    return torch.where(flip, x.flip(-1), x)
 
 
 def build_model(args, device) -> PromptedViT:
@@ -137,6 +144,8 @@ def train_model(args, device) -> Dict:
             xb = train_x[idx]
             if args.augment == "flipcrop":
                 xb = augment_flipcrop(xb)
+            elif args.augment == "flip":
+                xb = augment_flip(xb)
             x = preprocess(xb)
             y = train_y[idx]
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=x.is_cuda):
@@ -185,7 +194,7 @@ def main() -> None:
     parser.add_argument("--save-state", action="store_true")
     parser.add_argument("--save-logits", action="store_true", help="also save float16 logits for predicted splits")
     parser.add_argument("--log-every", type=int, default=10)
-    parser.add_argument("--augment", choices=["none", "flipcrop"], default="none", help="not in the paper's recipe")
+    parser.add_argument("--augment", choices=["none", "flipcrop", "flip"], default="none", help="not in the paper's recipe")
     parser.add_argument("--label-smoothing", type=float, default=0.0, help="not in the paper's recipe")
     parser.add_argument("--tta-flip", action="store_true", help="average logits over the image and its mirror")
     parser.add_argument("--from-state", help="load these trainable tensors instead of training (predict only)")

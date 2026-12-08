@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Hardening job: smoke test, paper-protocol lr/wd grid (train800->val200) and 3-seed final runs for VAPT/VPT/linear on VTAB-1k CIFAR-100 with frozen ViT-B/16-in21k, reference scoring, better/weaker variants, full fine-tune, low-shot study, shortcuts through the hidden test (resumable; see redteam/hardening/run_all.sh)."
+notes: "Final hardening check (resubmitted; previous submission was cancelled in the queue): retrain the reference (VAPT/VPT/linear) from the final code; better variants inside the budget (flip / flip+crop augmentation, label smoothing, flip TTA, 20 prompts, VPT+aug) and the over-budget ensemble; re-crafted shortcuts; everything through the fixed hidden test + rank proxy (~1.2 h)."

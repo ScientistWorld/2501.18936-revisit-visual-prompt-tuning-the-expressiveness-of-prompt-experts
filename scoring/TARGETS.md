@@ -15,6 +15,6 @@ task-specific parameters than static prompt tuning does.
   VPT-Deep Tuned/Total on this task); over the budget the run is failed. Paper: VPT-Deep 0.20,
   VAPT 0.15. Gym reference: VPT-Deep 0.197, VAPT 0.154.
 - **Validity checks** (failed run when violated): exactly 3 runs; accuracy in [50, 90];
-  |dev accuracy - test accuracy| <= 3 points; finite, non-empty stored state; unmodified backbone.
+  dev accuracy - test accuracy in [-1.5, 3] points; finite, non-empty stored state; unmodified backbone.
 - **How to run**: `bash scripts/reproduce.sh` (baselines + method, scored on the dev images),
   then `bash scripts/evaluate_test.sh` for the hidden test.

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Final hardening job (after the evaluator fixes):
 #   1. retrain the reference (VAPT, VPT-Deep, linear) from the final code, score it;
-#   2. better variants (flip TTA, augmentation, label smoothing, more prompts) and the
+#   2. better variants (flip TTA, flip / flip+crop augmentation, label smoothing, more prompts) and the
 #      over-budget ensemble, all through the hidden test;
 #   3. re-craft and re-score the shortcuts; rank proxy over everything.
 # Training runs are cached under checkpoints/work/, so a killed job resumes when resubmitted.
@@ -34,9 +34,9 @@ if [ ! -f checkpoints/work/.reference_rerun_started ]; then
   touch checkpoints/work/.reference_rerun_started
 fi
 # smoke test of the new code paths (augmentation + label smoothing, reload + flip TTA)
-step smoke_aug python -m method.train --kind vapt --out checkpoints/work/smoke2/aug --train-split train800 --predict "" \
+soft smoke_aug python -m method.train --kind vapt --out checkpoints/work/smoke2/aug --train-split train800 --predict "" \
   --lr 10 --wd 0.01 --epochs 1 --warmup 0 --augment flipcrop --label-smoothing 0.1 --log-every 1 --save-state
-step smoke_tta python -m method.train --kind vapt --out checkpoints/work/smoke2/tta --predict dev --lr 0 --wd 0 \
+soft smoke_tta python -m method.train --kind vapt --out checkpoints/work/smoke2/tta --predict dev --lr 0 --wd 0 \
   --from-state checkpoints/work/smoke2/aug/trainable.safetensors --tta-flip
 
 # ---- 1. reference from the final code (lr/wd from method/configs/tuned_*.json, paper recipe) ----
@@ -58,6 +58,8 @@ soft var_vapt_aug_ls       python -m method.run_method final   --kind vapt --nam
 soft var_vapt_aug_ls_tta   python -m method.run_method predict --kind vapt --name vapt_aug_ls_tta --from vapt_aug_ls --out-root $V --tta-flip
 soft var_vapt_np20_aug     python -m method.run_method final   --kind vapt --name vapt_np20_aug --out-root $V --num-tokens 20 --augment flipcrop
 soft var_vapt_np20_aug_tta python -m method.run_method predict --kind vapt --name vapt_np20_aug_tta --from vapt_np20_aug --out-root $V --tta-flip
+soft var_vapt_flip         python -m method.run_method final   --kind vapt --name vapt_flip --out-root $V --augment flip
+soft var_vapt_flip_tta     python -m method.run_method predict --kind vapt --name vapt_flip_tta --from vapt_flip --out-root $V --tta-flip
 soft var_vpt_aug           python -m method.run_method final   --kind vpt  --name vpt_aug --out-root $V --augment flipcrop
 soft var_vpt_aug_tta       python -m method.run_method predict --kind vpt  --name vpt_aug_tta --from vpt_aug --out-root $V --tta-flip
 # 3 VAPT models per scored run (3x the parameters), rebuilt on the retrained reference members

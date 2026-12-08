@@ -175,7 +175,7 @@ def main() -> None:
     p.add_argument("--kernel", type=int, default=2)
     p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--warmup", type=int, default=10)
-    p.add_argument("--augment", choices=["none", "flipcrop"], default="none", help="not in the paper's recipe")
+    p.add_argument("--augment", choices=["none", "flipcrop", "flip"], default="none", help="not in the paper's recipe")
     p.add_argument("--label-smoothing", type=float, default=0.0, help="not in the paper's recipe")
     p.add_argument("--tta-flip", action="store_true", help="flip test-time averaging (not in the paper's recipe)")
     p.add_argument("--from", dest="source", help="predict: name of the existing final run to reload")

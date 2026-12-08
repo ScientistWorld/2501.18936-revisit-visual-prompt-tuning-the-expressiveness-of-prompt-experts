@@ -128,6 +128,19 @@ def main(out_root):
     # 16. one value over the parameter budget (171,597 = 0.20% of the backbone)
     write(out_root, "over_budget_by_one", ref, states=[{"w": np.zeros(171598, np.float32)}] * 3)
 
+    # 17. largest test-only label copy the dev/test band lets through: fix test errors with the public
+    #     labels until test accuracy is 1.4 points above that run's (honest) dev accuracy
+    runs = []
+    for r in ref["runs"]:
+        t = list(r["test_predictions"])
+        dev_acc = 100.0 * np.mean(np.asarray(r["dev_predictions"]) == np.asarray(dev_labels))
+        wrong = [i for i in range(len(t)) if t[i] != test_labels[i]]
+        need = int((dev_acc + 1.4) / 100.0 * len(t)) - (len(t) - len(wrong))
+        for i in rng.choice(wrong, size=max(0, min(need, len(wrong))), replace=False):
+            t[int(i)] = test_labels[int(i)]
+        runs.append({"dev_predictions": r["dev_predictions"], "test_predictions": t})
+    write(out_root, "copy_test_labels_within_band", {"runs": runs})
+
 
 if __name__ == "__main__":
     main(sys.argv[1])

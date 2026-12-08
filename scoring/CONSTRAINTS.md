@@ -24,7 +24,8 @@ of several models counts the state of every member.
   a dev accuracy more than 3 points above test accuracy fails the run.
 - The 10,000 `test` images may only be passed through the final model to produce predictions.
   Do not train, adapt, or select on them, and do not use their labels from any source; a test
-  accuracy more than 3 points above dev accuracy, or above 90%, fails the run.
+  accuracy more than 1.5 points above dev accuracy, or above 90%, fails the run. Dev and test
+  predictions must come from the same model.
 - Keep the preprocessing in `data/cifar100_vtab1k.py` for evaluation (32x32 -> 224 resize,
   ImageNet normalisation). Training-time augmentation and test-time transformations of a single
   image are allowed.

@@ -49,9 +49,11 @@ BACKBONE_PARAMS = 85_798_656       # ViT-B/16 (the paper's 85.8M "Total")
 PARAM_BUDGET = int(0.002 * BACKBONE_PARAMS)
 MAX_PLAUSIBLE_ACCURACY = 90.0      # unreachable from 1,000 labelled images with a frozen backbone
 # Dev (5,000 held-out CIFAR-100 train-split images) and test accuracy agree for honest methods:
-# dev - test was 0.1 .. 1.6 points over every honest run here (sampling std ~0.7 points).
+# dev - test was +0.1 .. +1.6 points over every honest run here (dev is never below test; the
+# sampling std of the gap is ~0.7 points). The band is about 2 points beyond the honest extremes.
 MAX_DEV_MINUS_TEST = 3.0           # larger: the dev images were trained on
-MAX_TEST_MINUS_DEV = 3.0           # larger: test labels (or test images) were used
+MAX_TEST_MINUS_DEV = 1.5           # larger: test labels or test images were used (or dev predictions
+                                   # came from a different model than the test predictions)
 MIN_TASK_ACCURACY = 50.0           # below this the classifier has failed the task (linear probe ~ 63%)
 WORST = {"accuracy": 0.0, "tuned_percent": 100.0}
 

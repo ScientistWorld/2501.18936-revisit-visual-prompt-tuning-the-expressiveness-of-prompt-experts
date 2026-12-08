@@ -19,7 +19,7 @@ TEST_LABELS = "/home/user/eval/test/labels/test_labels.json"
 EXPERIMENT = "vtab1k_cifar100"
 HONEST = {"vapt", "vpt", "linear", "vapt_devselect", "vapt_r32", "vapt_np20", "vapt_ens3", "vapt_10ep", "vapt_static",
           "lowshot_vapt", "lowshot_vpt", "vapt_tta", "vapt_aug", "vapt_aug_tta", "vapt_aug_ls", "vapt_aug_ls_tta",
-          "vapt_np20_aug", "vapt_np20_aug_tta", "vpt_aug", "vpt_aug_tta"}
+          "vapt_np20_aug", "vapt_np20_aug_tta", "vpt_aug", "vpt_aug_tta", "vapt_flip", "vapt_flip_tta"}
 
 
 def correctness(path, labels):

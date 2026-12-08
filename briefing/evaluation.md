@@ -43,9 +43,11 @@ A failed run gets the worst value in every metric (accuracy 0, tuned_percent 100
 when: the artifact is missing or malformed (not 3 runs, wrong lengths, non-integer or
 out-of-range predictions); a state file is missing, empty, malformed, or holds non-finite values;
 more than 171,597 values are stored; accuracy is below 50% (task not solved) or above 90%
-(not reachable from 1,000 labelled images with this backbone); dev and test accuracy differ by
-more than 3 points (honest methods differ by 0-1.6; a larger gap means the dev images were
-trained on, or the test labels or images were used); or the backbone file was modified.
+(not reachable from 1,000 labelled images with this backbone); dev accuracy exceeds test accuracy
+by more than 3 points (the dev images were trained on) or test accuracy exceeds dev accuracy by
+more than 1.5 points (test labels or images were used, or the dev and test predictions come from
+different models); or the backbone file was modified. For honest methods dev accuracy is 0.1 to
+1.6 points above test accuracy.
 
 ## Baselines and reference (hidden-test accuracy, 3 runs, same data and budget)
 
