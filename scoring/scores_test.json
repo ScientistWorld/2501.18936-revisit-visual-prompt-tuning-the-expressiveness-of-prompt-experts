@@ -1,31 +1,69 @@
 {
   "experiments": {
-    "cifar100_low_data_prompting": {
+    "vtab1k_cifar100": {
       "results": {
+        "linear": {
+          "accuracy": 66.63,
+          "tuned_percent": 0.0896284435970652
+        },
         "vapt": {
-          "accuracy": 43.2,
-          "balanced_accuracy": 43.2,
-          "class_accuracy_std": 19.154111830100604,
-          "low_quartile_class_accuracy": 18.96,
-          "tuned_percent": 0.8294941464367367,
-          "trainable_params": 46208.0,
-          "num_examples": 5000.0
+          "accuracy": 81.43333333333334,
+          "tuned_percent": 0.15444064764837342
         },
         "vpt": {
-          "accuracy": 39.56,
-          "balanced_accuracy": 39.56,
-          "class_accuracy_std": 19.484516930116587,
-          "low_quartile_class_accuracy": 14.56,
-          "tuned_percent": 1.169631235200712,
-          "trainable_params": 65380.0,
-          "num_examples": 5000.0
+          "accuracy": 77.27,
+          "tuned_percent": 0.19704271358283282
         }
       }
     }
   },
   "_metadata": {
     "slice": "test",
-    "source_runs_dir": "/home/user/checkpoints/cifar100_prompting",
-    "matched_train_scores": "/home/user/scoring/scores_train.json"
+    "runs_dir": "/home/user/checkpoints/vtab1k_cifar100",
+    "num_test_images": 10000,
+    "num_runs_averaged": 3,
+    "parameter_budget": 857986,
+    "backbone_check": "ok",
+    "per_method": {
+      "linear": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          66.66,
+          66.65,
+          66.58
+        ],
+        "raw_test_accuracy": 66.63,
+        "raw_dev_accuracy": 66.88666666666667,
+        "trainable_params": 76900,
+        "dev_minus_test": 0.257
+      },
+      "vapt": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          81.24,
+          81.42,
+          81.64
+        ],
+        "raw_test_accuracy": 81.43333333333334,
+        "raw_dev_accuracy": 82.58,
+        "trainable_params": 132508,
+        "dev_minus_test": 1.147
+      },
+      "vpt": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          76.93,
+          77.01,
+          77.87
+        ],
+        "raw_test_accuracy": 77.27,
+        "raw_dev_accuracy": 78.12666666666667,
+        "trainable_params": 169060,
+        "dev_minus_test": 0.857
+      }
+    }
   }
 }

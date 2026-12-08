@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: ""
+notes: "Hardening job: smoke test, paper-protocol lr/wd grid (train800->val200) and 3-seed final runs for VAPT/VPT/linear on VTAB-1k CIFAR-100 with frozen ViT-B/16-in21k, reference scoring, better/weaker variants, full fine-tune, low-shot study, shortcuts through the hidden test (resumable; see redteam/hardening/run_all.sh)."

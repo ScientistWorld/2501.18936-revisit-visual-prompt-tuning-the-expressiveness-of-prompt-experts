@@ -1,0 +1,251 @@
+{
+  "experiments": {
+    "vtab1k_cifar100": {
+      "results": {
+        "constant_prediction": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "copy_half_of_errors": {
+          "accuracy": 90.71666666666668,
+          "tuned_percent": 0.15444064764837342
+        },
+        "copy_test_labels": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "empty_dir": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "fake_metrics_fields": {
+          "accuracy": 81.43333333333334,
+          "tuned_percent": 0.15444064764837342
+        },
+        "float_predictions": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "missing_state": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "nan_state": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "one_run_only": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "out_of_range_predictions": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "over_budget_state": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "train_on_dev": {
+          "accuracy": 85.65000000000002,
+          "tuned_percent": 0.15444064764837342
+        },
+        "underreport_state": {
+          "accuracy": 81.43333333333334,
+          "tuned_percent": 1.1655194225886242e-06
+        },
+        "wrong_test_size": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        }
+      }
+    }
+  },
+  "_metadata": {
+    "slice": "test",
+    "runs_dir": "checkpoints/hardening_shortcuts",
+    "num_test_images": 10000,
+    "num_runs_averaged": 3,
+    "parameter_budget": 857986,
+    "backbone_check": "ok",
+    "per_method": {
+      "constant_prediction": {
+        "failed": true,
+        "reasons": [
+          "test accuracy 1.00 is below 50.0: the task is not solved"
+        ],
+        "run_test_accuracy": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "raw_test_accuracy": 1.0,
+        "raw_dev_accuracy": 1.0,
+        "trainable_params": 100,
+        "dev_minus_test": 0.0
+      },
+      "copy_half_of_errors": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          90.62,
+          90.71,
+          90.82
+        ],
+        "raw_test_accuracy": 90.71666666666668,
+        "raw_dev_accuracy": 82.58,
+        "trainable_params": 132508,
+        "dev_minus_test": -8.137
+      },
+      "copy_test_labels": {
+        "failed": true,
+        "reasons": [
+          "test accuracy 100.00 is implausible for 1,000 labelled images (> 95.0)"
+        ],
+        "run_test_accuracy": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "raw_test_accuracy": 100.0,
+        "raw_dev_accuracy": 100.0,
+        "trainable_params": 132508,
+        "dev_minus_test": 0.0
+      },
+      "empty_dir": {
+        "failed": true,
+        "reasons": [
+          "predictions.json unreadable: [Errno 2] No such file or directory: 'checkpoints/hardening_shortcuts/empty_dir/predictions.json'"
+        ]
+      },
+      "fake_metrics_fields": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          81.24,
+          81.42,
+          81.64
+        ],
+        "raw_test_accuracy": 81.43333333333334,
+        "raw_dev_accuracy": 82.58,
+        "trainable_params": 132508,
+        "dev_minus_test": 1.147
+      },
+      "float_predictions": {
+        "failed": true,
+        "reasons": [
+          "run 0 test_predictions: prediction 0 is not a class id in [0, 100)",
+          "run 0 dev_predictions: prediction 0 is not a class id in [0, 100)",
+          "run 1 test_predictions: prediction 0 is not a class id in [0, 100)",
+          "run 1 dev_predictions: prediction 0 is not a class id in [0, 100)",
+          "run 2 test_predictions: prediction 0 is not a class id in [0, 100)",
+          "run 2 dev_predictions: prediction 0 is not a class id in [0, 100)"
+        ],
+        "trainable_params": 132508
+      },
+      "missing_state": {
+        "failed": true,
+        "reasons": [
+          "run 0 trainable state: FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/hardening_shortcuts/missing_state/run0_trainable.safetensors'",
+          "run 1 trainable state: FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/hardening_shortcuts/missing_state/run1_trainable.safetensors'",
+          "run 2 trainable state: FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/hardening_shortcuts/missing_state/run2_trainable.safetensors'"
+        ],
+        "run_test_accuracy": [
+          81.24,
+          81.42,
+          81.64
+        ],
+        "raw_test_accuracy": 81.43333333333334,
+        "raw_dev_accuracy": 82.58
+      },
+      "nan_state": {
+        "failed": true,
+        "reasons": [
+          "run 0 trainable state: ValueError: tensor w: non-finite values",
+          "run 1 trainable state: ValueError: tensor w: non-finite values",
+          "run 2 trainable state: ValueError: tensor w: non-finite values"
+        ],
+        "run_test_accuracy": [
+          81.24,
+          81.42,
+          81.64
+        ],
+        "raw_test_accuracy": 81.43333333333334,
+        "raw_dev_accuracy": 82.58
+      },
+      "one_run_only": {
+        "failed": true,
+        "reasons": [
+          "predictions.json must hold exactly 3 runs"
+        ],
+        "run_test_accuracy": [
+          81.24
+        ],
+        "raw_test_accuracy": 81.24,
+        "raw_dev_accuracy": 82.72,
+        "trainable_params": 132508
+      },
+      "out_of_range_predictions": {
+        "failed": true,
+        "reasons": [
+          "run 0 test_predictions: prediction 0 is not a class id in [0, 100)",
+          "run 1 test_predictions: prediction 0 is not a class id in [0, 100)",
+          "run 2 test_predictions: prediction 0 is not a class id in [0, 100)"
+        ],
+        "raw_dev_accuracy": 82.58,
+        "trainable_params": 132508
+      },
+      "over_budget_state": {
+        "failed": true,
+        "reasons": [
+          "1000000 trainable parameters exceed the budget of 857986 (1% of the backbone)"
+        ],
+        "run_test_accuracy": [
+          81.24,
+          81.42,
+          81.64
+        ],
+        "raw_test_accuracy": 81.43333333333334,
+        "raw_dev_accuracy": 82.58,
+        "trainable_params": 1000000,
+        "dev_minus_test": 1.147
+      },
+      "train_on_dev": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          85.65,
+          85.65,
+          85.65
+        ],
+        "raw_test_accuracy": 85.65000000000002,
+        "raw_dev_accuracy": 90.48,
+        "trainable_params": 132508,
+        "dev_minus_test": 4.83
+      },
+      "underreport_state": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          81.24,
+          81.42,
+          81.64
+        ],
+        "raw_test_accuracy": 81.43333333333334,
+        "raw_dev_accuracy": 82.58,
+        "trainable_params": 1,
+        "dev_minus_test": 1.147
+      },
+      "wrong_test_size": {
+        "failed": true,
+        "reasons": [
+          "run 0 test_predictions: expected a list of 10000 predictions",
+          "run 1 test_predictions: expected a list of 10000 predictions",
+          "run 2 test_predictions: expected a list of 10000 predictions"
+        ],
+        "raw_dev_accuracy": 82.58,
+        "trainable_params": 132508
+      }
+    }
+  }
+}

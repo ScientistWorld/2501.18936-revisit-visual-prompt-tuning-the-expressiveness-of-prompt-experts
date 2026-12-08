@@ -1,0 +1,34 @@
+{
+  "experiments": {
+    "vtab1k_cifar100": {
+      "results": {
+        "smoke_vapt": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        }
+      }
+    }
+  },
+  "_metadata": {
+    "slice": "train (dev images)",
+    "runs_dir": "checkpoints/work/smoke/runs",
+    "num_dev_images": 5000,
+    "num_runs_averaged": 3,
+    "parameter_budget": 857986,
+    "per_method": {
+      "smoke_vapt": {
+        "failed": true,
+        "reasons": [
+          "dev accuracy below 50.0: the task is not solved"
+        ],
+        "run_dev_accuracy": [
+          1.22,
+          1.22,
+          1.22
+        ],
+        "raw_dev_accuracy": 1.22,
+        "trainable_params": 132508
+      }
+    }
+  }
+}

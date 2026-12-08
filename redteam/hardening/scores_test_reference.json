@@ -1,0 +1,69 @@
+{
+  "experiments": {
+    "vtab1k_cifar100": {
+      "results": {
+        "linear": {
+          "accuracy": 66.63,
+          "tuned_percent": 0.0896284435970652
+        },
+        "vapt": {
+          "accuracy": 81.43333333333334,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vpt": {
+          "accuracy": 77.27,
+          "tuned_percent": 0.19704271358283282
+        }
+      }
+    }
+  },
+  "_metadata": {
+    "slice": "test",
+    "runs_dir": "/home/user/checkpoints/vtab1k_cifar100",
+    "num_test_images": 10000,
+    "num_runs_averaged": 3,
+    "parameter_budget": 857986,
+    "backbone_check": "ok",
+    "per_method": {
+      "linear": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          66.66,
+          66.65,
+          66.58
+        ],
+        "raw_test_accuracy": 66.63,
+        "raw_dev_accuracy": 66.88666666666667,
+        "trainable_params": 76900,
+        "dev_minus_test": 0.257
+      },
+      "vapt": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          81.24,
+          81.42,
+          81.64
+        ],
+        "raw_test_accuracy": 81.43333333333334,
+        "raw_dev_accuracy": 82.58,
+        "trainable_params": 132508,
+        "dev_minus_test": 1.147
+      },
+      "vpt": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          76.93,
+          77.01,
+          77.87
+        ],
+        "raw_test_accuracy": 77.27,
+        "raw_dev_accuracy": 78.12666666666667,
+        "trainable_params": 169060,
+        "dev_minus_test": 0.857
+      }
+    }
+  }
+}

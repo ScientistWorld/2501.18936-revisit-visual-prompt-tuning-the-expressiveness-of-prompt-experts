@@ -1,0 +1,16 @@
+{
+  "experiments": {
+    "vtab1k_cifar100": {
+      "results": {}
+    }
+  },
+  "_metadata": {
+    "slice": "test",
+    "runs_dir": "/tmp/empty_runs",
+    "num_test_images": 10000,
+    "num_runs_averaged": 3,
+    "parameter_budget": 857986,
+    "backbone_check": "ok",
+    "per_method": {}
+  }
+}

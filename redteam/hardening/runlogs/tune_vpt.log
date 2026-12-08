@@ -1,0 +1,193 @@
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr25_wd0p01 --train-split train800 --eval-val --predict dev --lr 25.0 --wd 0.01 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 5.289794425964356, "train_acc": 0.5, "lr": 6.25, "sec": 6.9}
+{"epoch": 20, "loss": 5.201101016998291, "train_acc": 0.125, "lr": 6.061539439955964, "sec": 13.6}
+{"epoch": 30, "loss": 5.277532844543457, "train_acc": 0.625, "lr": 5.518888884746806, "sec": 20.2}
+{"epoch": 40, "loss": 5.014862213134766, "train_acc": 0.375, "lr": 4.6875, "sec": 26.8}
+{"epoch": 50, "loss": 4.904391956329346, "train_acc": 0.75, "lr": 3.667650555209158, "sec": 33.5}
+{"epoch": 60, "loss": 4.827092590332032, "train_acc": 0.625, "lr": 2.5823494447908426, "sec": 40.1}
+{"epoch": 70, "loss": 4.734399585723877, "train_acc": 0.75, "lr": 1.5625000000000007, "sec": 46.8}
+{"epoch": 80, "loss": 4.7478603172302245, "train_acc": 0.125, "lr": 0.731111115253194, "sec": 53.4}
+{"epoch": 90, "loss": 4.611900272369385, "train_acc": 1.125, "lr": 0.1884605600440365, "sec": 60.1}
+{"epoch": 100, "loss": 3.8875851917266844, "train_acc": 17.375, "lr": 0.0, "sec": 66.7}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr25_wd0p01", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 25.0, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.7, "trainable_params": 169060, "val_accuracy": 10.000000149011612, "dev_accuracy": 7.699999958276749}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr25_wd0p0001 --train-split train800 --eval-val --predict dev --lr 25.0 --wd 0.0001 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 1.025440068244934, "train_acc": 75.125, "lr": 6.25, "sec": 6.9}
+{"epoch": 20, "loss": 0.008742562085390091, "train_acc": 99.75, "lr": 6.061539439955964, "sec": 13.6}
+{"epoch": 30, "loss": 0.010346297845244408, "train_acc": 100.0, "lr": 5.518888884746806, "sec": 20.2}
+{"epoch": 40, "loss": 0.010245367512106895, "train_acc": 100.0, "lr": 4.6875, "sec": 26.9}
+{"epoch": 50, "loss": 0.008465789519250392, "train_acc": 100.0, "lr": 3.667650555209158, "sec": 33.5}
+{"epoch": 60, "loss": 0.01403709314763546, "train_acc": 100.0, "lr": 2.5823494447908426, "sec": 40.2}
+{"epoch": 70, "loss": 0.008080052100121976, "train_acc": 100.0, "lr": 1.5625000000000007, "sec": 46.8}
+{"epoch": 80, "loss": 0.008539049737155437, "train_acc": 100.0, "lr": 0.731111115253194, "sec": 53.5}
+{"epoch": 90, "loss": 0.008734217844903469, "train_acc": 100.0, "lr": 0.1884605600440365, "sec": 60.2}
+{"epoch": 100, "loss": 0.008726740702986718, "train_acc": 100.0, "lr": 0.0, "sec": 66.8}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr25_wd0p0001", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 25.0, "wd": 0.0001, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.8, "trainable_params": 169060, "val_accuracy": 79.00000214576721, "dev_accuracy": 80.19999861717224}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr10_wd0p01 --train-split train800 --eval-val --predict dev --lr 10.0 --wd 0.01 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 4.799311332702636, "train_acc": 0.375, "lr": 2.5, "sec": 6.9}
+{"epoch": 20, "loss": 4.798421516418457, "train_acc": 0.5, "lr": 2.4246157759823856, "sec": 13.6}
+{"epoch": 30, "loss": 4.765753726959229, "train_acc": 0.375, "lr": 2.2075555538987226, "sec": 20.2}
+{"epoch": 40, "loss": 4.765499515533447, "train_acc": 1.0, "lr": 1.875, "sec": 26.8}
+{"epoch": 50, "loss": 4.722848606109619, "train_acc": 0.375, "lr": 1.467060222083663, "sec": 33.4}
+{"epoch": 60, "loss": 4.700241928100586, "train_acc": 1.125, "lr": 1.0329397779163372, "sec": 40.1}
+{"epoch": 70, "loss": 4.667656745910644, "train_acc": 1.0, "lr": 0.6250000000000002, "sec": 46.7}
+{"epoch": 80, "loss": 4.435037136077881, "train_acc": 4.25, "lr": 0.2924444461012776, "sec": 53.3}
+{"epoch": 90, "loss": 0.6413592004776001, "train_acc": 98.625, "lr": 0.0753842240176146, "sec": 60.0}
+{"epoch": 100, "loss": 0.40507989168167113, "train_acc": 100.0, "lr": 0.0, "sec": 66.6}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr10_wd0p01", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 10.0, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.6, "trainable_params": 169060, "val_accuracy": 77.99999713897705, "dev_accuracy": 77.03999876976013}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr10_wd0p0001 --train-split train800 --eval-val --predict dev --lr 10.0 --wd 0.0001 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 0.04577952742576599, "train_acc": 99.125, "lr": 2.5, "sec": 6.9}
+{"epoch": 20, "loss": 0.006374184656888247, "train_acc": 100.0, "lr": 2.4246157759823856, "sec": 13.6}
+{"epoch": 30, "loss": 0.008968259394168853, "train_acc": 100.0, "lr": 2.2075555538987226, "sec": 20.2}
+{"epoch": 40, "loss": 0.009029698073863984, "train_acc": 100.0, "lr": 1.875, "sec": 26.8}
+{"epoch": 50, "loss": 0.007939178198575973, "train_acc": 100.0, "lr": 1.467060222083663, "sec": 33.5}
+{"epoch": 60, "loss": 0.0075673749670386314, "train_acc": 100.0, "lr": 1.0329397779163372, "sec": 40.1}
+{"epoch": 70, "loss": 0.00658523453399539, "train_acc": 100.0, "lr": 0.6250000000000002, "sec": 46.8}
+{"epoch": 80, "loss": 0.006416007019579411, "train_acc": 100.0, "lr": 0.2924444461012776, "sec": 53.4}
+{"epoch": 90, "loss": 0.006182335391640663, "train_acc": 100.0, "lr": 0.0753842240176146, "sec": 60.1}
+{"epoch": 100, "loss": 0.006018598526716232, "train_acc": 100.0, "lr": 0.0, "sec": 66.7}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr10_wd0p0001", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 10.0, "wd": 0.0001, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.7, "trainable_params": 169060, "val_accuracy": 76.99999809265137, "dev_accuracy": 78.71999740600586}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr5_wd0p01 --train-split train800 --eval-val --predict dev --lr 5.0 --wd 0.01 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 3.1685062789916993, "train_acc": 41.75, "lr": 1.25, "sec": 6.9}
+{"epoch": 20, "loss": 4.711438274383545, "train_acc": 0.625, "lr": 1.2123078879911928, "sec": 13.5}
+{"epoch": 30, "loss": 4.714085235595703, "train_acc": 0.875, "lr": 1.1037777769493613, "sec": 20.2}
+{"epoch": 40, "loss": 4.702121715545655, "train_acc": 0.5, "lr": 0.9375, "sec": 26.8}
+{"epoch": 50, "loss": 4.691595439910889, "train_acc": 0.25, "lr": 0.7335301110418315, "sec": 33.4}
+{"epoch": 60, "loss": 4.6706949234008786, "train_acc": 0.25, "lr": 0.5164698889581686, "sec": 40.0}
+{"epoch": 70, "loss": 0.9748875093460083, "train_acc": 88.875, "lr": 0.3125000000000001, "sec": 46.7}
+{"epoch": 80, "loss": 0.6157763648033142, "train_acc": 97.125, "lr": 0.1462222230506388, "sec": 53.3}
+{"epoch": 90, "loss": 0.3870936918258667, "train_acc": 99.875, "lr": 0.0376921120088073, "sec": 60.0}
+{"epoch": 100, "loss": 0.3105359601974487, "train_acc": 100.0, "lr": 0.0, "sec": 66.6}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr5_wd0p01", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 5.0, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.6, "trainable_params": 169060, "val_accuracy": 81.00000023841858, "dev_accuracy": 78.43999862670898}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr5_wd0p0001 --train-split train800 --eval-val --predict dev --lr 5.0 --wd 0.0001 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 0.03520972728729248, "train_acc": 99.75, "lr": 1.25, "sec": 6.9}
+{"epoch": 20, "loss": 0.009046762678772212, "train_acc": 100.0, "lr": 1.2123078879911928, "sec": 13.5}
+{"epoch": 30, "loss": 0.008762536197900772, "train_acc": 100.0, "lr": 1.1037777769493613, "sec": 20.2}
+{"epoch": 40, "loss": 0.008347390852868557, "train_acc": 100.0, "lr": 0.9375, "sec": 26.8}
+{"epoch": 50, "loss": 0.008273465186357498, "train_acc": 100.0, "lr": 0.7335301110418315, "sec": 33.5}
+{"epoch": 60, "loss": 0.00797847006469965, "train_acc": 100.0, "lr": 0.5164698889581686, "sec": 40.1}
+{"epoch": 70, "loss": 0.007428592629730701, "train_acc": 100.0, "lr": 0.3125000000000001, "sec": 46.8}
+{"epoch": 80, "loss": 0.007231425661593675, "train_acc": 100.0, "lr": 0.1462222230506388, "sec": 53.4}
+{"epoch": 90, "loss": 0.007192201875150204, "train_acc": 100.0, "lr": 0.0376921120088073, "sec": 60.1}
+{"epoch": 100, "loss": 0.00727627981454134, "train_acc": 100.0, "lr": 0.0, "sec": 66.7}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr5_wd0p0001", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 5.0, "wd": 0.0001, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.7, "trainable_params": 169060, "val_accuracy": 77.49999761581421, "dev_accuracy": 77.4399995803833}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr2p5_wd0p01 --train-split train800 --eval-val --predict dev --lr 2.5 --wd 0.01 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 1.3811258268356323, "train_acc": 86.25, "lr": 0.625, "sec": 6.9}
+{"epoch": 20, "loss": 3.381563835144043, "train_acc": 29.5, "lr": 0.6061539439955964, "sec": 13.6}
+{"epoch": 30, "loss": 1.5938235425949097, "train_acc": 83.75, "lr": 0.5518888884746807, "sec": 20.2}
+{"epoch": 40, "loss": 1.86779953956604, "train_acc": 67.5, "lr": 0.46875, "sec": 26.9}
+{"epoch": 50, "loss": 0.8289389753341675, "train_acc": 94.25, "lr": 0.36676505552091576, "sec": 33.5}
+{"epoch": 60, "loss": 0.7753402042388916, "train_acc": 95.125, "lr": 0.2582349444790843, "sec": 40.2}
+{"epoch": 70, "loss": 0.6375858998298645, "train_acc": 98.375, "lr": 0.15625000000000006, "sec": 46.8}
+{"epoch": 80, "loss": 0.47984299182891843, "train_acc": 99.375, "lr": 0.0731111115253194, "sec": 53.5}
+{"epoch": 90, "loss": 0.3296392786502838, "train_acc": 100.0, "lr": 0.01884605600440365, "sec": 60.1}
+{"epoch": 100, "loss": 0.29796107530593874, "train_acc": 100.0, "lr": 0.0, "sec": 66.8}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr2p5_wd0p01", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 2.5, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.8, "trainable_params": 169060, "val_accuracy": 76.99999809265137, "dev_accuracy": 78.42000126838684}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr2p5_wd0p0001 --train-split train800 --eval-val --predict dev --lr 2.5 --wd 0.0001 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 0.15921376824378966, "train_acc": 97.625, "lr": 0.625, "sec": 6.9}
+{"epoch": 20, "loss": 0.014363639466464519, "train_acc": 100.0, "lr": 0.6061539439955964, "sec": 13.6}
+{"epoch": 30, "loss": 0.010597043819725514, "train_acc": 100.0, "lr": 0.5518888884746807, "sec": 20.2}
+{"epoch": 40, "loss": 0.008774116933345795, "train_acc": 100.0, "lr": 0.46875, "sec": 26.8}
+{"epoch": 50, "loss": 0.00811287596821785, "train_acc": 100.0, "lr": 0.36676505552091576, "sec": 33.5}
+{"epoch": 60, "loss": 0.007920649982988835, "train_acc": 100.0, "lr": 0.2582349444790843, "sec": 40.1}
+{"epoch": 70, "loss": 0.007567215785384178, "train_acc": 100.0, "lr": 0.15625000000000006, "sec": 46.8}
+{"epoch": 80, "loss": 0.007476347163319587, "train_acc": 100.0, "lr": 0.0731111115253194, "sec": 53.4}
+{"epoch": 90, "loss": 0.007363200709223747, "train_acc": 100.0, "lr": 0.01884605600440365, "sec": 60.1}
+{"epoch": 100, "loss": 0.0075277937389910225, "train_acc": 100.0, "lr": 0.0, "sec": 66.7}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr2p5_wd0p0001", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 2.5, "wd": 0.0001, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.7, "trainable_params": 169060, "val_accuracy": 75.49999952316284, "dev_accuracy": 77.17999815940857}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr1_wd0p01 --train-split train800 --eval-val --predict dev --lr 1.0 --wd 0.01 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 1.2414109802246094, "train_acc": 85.875, "lr": 0.25, "sec": 6.9}
+{"epoch": 20, "loss": 0.7348440575599671, "train_acc": 96.125, "lr": 0.24246157759823855, "sec": 13.6}
+{"epoch": 30, "loss": 0.6460336828231812, "train_acc": 96.875, "lr": 0.22075555538987224, "sec": 20.2}
+{"epoch": 40, "loss": 0.5449917769432068, "train_acc": 98.0, "lr": 0.1875, "sec": 26.8}
+{"epoch": 50, "loss": 0.6221994376182556, "train_acc": 97.375, "lr": 0.14670602220836632, "sec": 33.5}
+{"epoch": 60, "loss": 0.4617411422729492, "train_acc": 99.125, "lr": 0.10329397779163371, "sec": 40.1}
+{"epoch": 70, "loss": 0.4355080795288086, "train_acc": 99.75, "lr": 0.06250000000000003, "sec": 46.8}
+{"epoch": 80, "loss": 0.37807339668273926, "train_acc": 99.625, "lr": 0.029244444610127762, "sec": 53.5}
+{"epoch": 90, "loss": 0.2723018741607666, "train_acc": 100.0, "lr": 0.00753842240176146, "sec": 60.1}
+{"epoch": 100, "loss": 0.26260748505592346, "train_acc": 100.0, "lr": 0.0, "sec": 66.8}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr1_wd0p01", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 1.0, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.8, "trainable_params": 169060, "val_accuracy": 73.00000190734863, "dev_accuracy": 77.57999897003174}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr1_wd0p0001 --train-split train800 --eval-val --predict dev --lr 1.0 --wd 0.0001 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 0.6717054224014283, "train_acc": 89.625, "lr": 0.25, "sec": 6.9}
+{"epoch": 20, "loss": 0.034286727085709574, "train_acc": 100.0, "lr": 0.24246157759823855, "sec": 13.6}
+{"epoch": 30, "loss": 0.019160071015357973, "train_acc": 100.0, "lr": 0.22075555538987224, "sec": 20.2}
+{"epoch": 40, "loss": 0.014454236403107643, "train_acc": 100.0, "lr": 0.1875, "sec": 26.9}
+{"epoch": 50, "loss": 0.012424937784671783, "train_acc": 100.0, "lr": 0.14670602220836632, "sec": 33.5}
+{"epoch": 60, "loss": 0.01022794596850872, "train_acc": 100.0, "lr": 0.10329397779163371, "sec": 40.2}
+{"epoch": 70, "loss": 0.010366678833961487, "train_acc": 100.0, "lr": 0.06250000000000003, "sec": 46.9}
+{"epoch": 80, "loss": 0.009554189369082451, "train_acc": 100.0, "lr": 0.029244444610127762, "sec": 53.5}
+{"epoch": 90, "loss": 0.010059338063001633, "train_acc": 100.0, "lr": 0.00753842240176146, "sec": 60.2}
+{"epoch": 100, "loss": 0.009983063638210297, "train_acc": 100.0, "lr": 0.0, "sec": 66.9}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr1_wd0p0001", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 1.0, "wd": 0.0001, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.9, "trainable_params": 169060, "val_accuracy": 74.00000095367432, "dev_accuracy": 74.95999932289124}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr0p5_wd0p01 --train-split train800 --eval-val --predict dev --lr 0.5 --wd 0.01 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 1.9966930770874023, "train_acc": 71.375, "lr": 0.125, "sec": 6.9}
+{"epoch": 20, "loss": 0.6212589740753174, "train_acc": 98.25, "lr": 0.12123078879911928, "sec": 13.6}
+{"epoch": 30, "loss": 0.5266858911514283, "train_acc": 98.625, "lr": 0.11037777769493612, "sec": 20.2}
+{"epoch": 40, "loss": 0.41091537714004517, "train_acc": 99.125, "lr": 0.09375, "sec": 26.9}
+{"epoch": 50, "loss": 0.3337780737876892, "train_acc": 99.875, "lr": 0.07335301110418316, "sec": 33.6}
+{"epoch": 60, "loss": 0.302062566280365, "train_acc": 99.875, "lr": 0.051646988895816856, "sec": 40.2}
+{"epoch": 70, "loss": 0.38752744197845457, "train_acc": 99.625, "lr": 0.031250000000000014, "sec": 46.9}
+{"epoch": 80, "loss": 0.2546382451057434, "train_acc": 100.0, "lr": 0.014622222305063881, "sec": 53.6}
+{"epoch": 90, "loss": 0.24795168697834014, "train_acc": 100.0, "lr": 0.00376921120088073, "sec": 60.2}
+{"epoch": 100, "loss": 0.24280752539634703, "train_acc": 100.0, "lr": 0.0, "sec": 66.9}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr0p5_wd0p01", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 0.5, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.9, "trainable_params": 169060, "val_accuracy": 75.0, "dev_accuracy": 74.26000237464905}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr0p5_wd0p0001 --train-split train800 --eval-val --predict dev --lr 0.5 --wd 0.0001 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 1.7465279865264893, "train_acc": 64.125, "lr": 0.125, "sec": 7.0}
+{"epoch": 20, "loss": 0.10421966552734375, "train_acc": 99.875, "lr": 0.12123078879911928, "sec": 13.6}
+{"epoch": 30, "loss": 0.039380790889263155, "train_acc": 100.0, "lr": 0.11037777769493612, "sec": 20.2}
+{"epoch": 40, "loss": 0.02585045412182808, "train_acc": 100.0, "lr": 0.09375, "sec": 26.9}
+{"epoch": 50, "loss": 0.020411252304911615, "train_acc": 100.0, "lr": 0.07335301110418316, "sec": 33.6}
+{"epoch": 60, "loss": 0.01664519414305687, "train_acc": 100.0, "lr": 0.051646988895816856, "sec": 40.2}
+{"epoch": 70, "loss": 0.016332484036684036, "train_acc": 100.0, "lr": 0.031250000000000014, "sec": 46.9}
+{"epoch": 80, "loss": 0.015365277379751206, "train_acc": 100.0, "lr": 0.014622222305063881, "sec": 53.6}
+{"epoch": 90, "loss": 0.015112951472401619, "train_acc": 100.0, "lr": 0.00376921120088073, "sec": 60.2}
+{"epoch": 100, "loss": 0.01496670939028263, "train_acc": 100.0, "lr": 0.0, "sec": 66.9}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr0p5_wd0p0001", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 0.5, "wd": 0.0001, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 66.9, "trainable_params": 169060, "val_accuracy": 69.49999928474426, "dev_accuracy": 72.83999919891357}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr0p25_wd0p01 --train-split train800 --eval-val --predict dev --lr 0.25 --wd 0.01 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 2.6962571048736574, "train_acc": 46.875, "lr": 0.0625, "sec": 7.0}
+{"epoch": 20, "loss": 0.8462719583511352, "train_acc": 96.625, "lr": 0.06061539439955964, "sec": 13.6}
+{"epoch": 30, "loss": 0.5233563590049743, "train_acc": 99.25, "lr": 0.05518888884746806, "sec": 20.3}
+{"epoch": 40, "loss": 0.44915644645690916, "train_acc": 99.5, "lr": 0.046875, "sec": 26.9}
+{"epoch": 50, "loss": 0.31824690103530884, "train_acc": 100.0, "lr": 0.03667650555209158, "sec": 33.6}
+{"epoch": 60, "loss": 0.36404008746147154, "train_acc": 99.875, "lr": 0.025823494447908428, "sec": 40.3}
+{"epoch": 70, "loss": 0.2754440641403198, "train_acc": 100.0, "lr": 0.015625000000000007, "sec": 47.0}
+{"epoch": 80, "loss": 0.26740081191062925, "train_acc": 100.0, "lr": 0.0073111111525319405, "sec": 53.6}
+{"epoch": 90, "loss": 0.26001245856285093, "train_acc": 100.0, "lr": 0.001884605600440365, "sec": 60.3}
+{"epoch": 100, "loss": 0.25833372712135316, "train_acc": 100.0, "lr": 0.0, "sec": 67.0}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr0p25_wd0p01", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 0.25, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 67.0, "trainable_params": 169060, "val_accuracy": 71.49999737739563, "dev_accuracy": 74.05999898910522}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr0p25_wd0p0001 --train-split train800 --eval-val --predict dev --lr 0.25 --wd 0.0001 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 2.6332013702392576, "train_acc": 40.75, "lr": 0.0625, "sec": 7.0}
+{"epoch": 20, "loss": 0.37127774477005004, "train_acc": 98.625, "lr": 0.06061539439955964, "sec": 13.6}
+{"epoch": 30, "loss": 0.11278680205345154, "train_acc": 99.875, "lr": 0.05518888884746806, "sec": 20.3}
+{"epoch": 40, "loss": 0.06485642492771149, "train_acc": 100.0, "lr": 0.046875, "sec": 26.9}
+{"epoch": 50, "loss": 0.046050350666046146, "train_acc": 100.0, "lr": 0.03667650555209158, "sec": 33.6}
+{"epoch": 60, "loss": 0.037637721896171566, "train_acc": 100.0, "lr": 0.025823494447908428, "sec": 40.3}
+{"epoch": 70, "loss": 0.03397550955414772, "train_acc": 100.0, "lr": 0.015625000000000007, "sec": 46.9}
+{"epoch": 80, "loss": 0.03214438527822495, "train_acc": 100.0, "lr": 0.0073111111525319405, "sec": 53.6}
+{"epoch": 90, "loss": 0.03143922358751297, "train_acc": 100.0, "lr": 0.001884605600440365, "sec": 60.3}
+{"epoch": 100, "loss": 0.03113092727959156, "train_acc": 100.0, "lr": 0.0, "sec": 67.0}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr0p25_wd0p0001", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 0.25, "wd": 0.0001, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 67.0, "trainable_params": 169060, "val_accuracy": 70.49999833106995, "dev_accuracy": 68.69999766349792}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr0p1_wd0p01 --train-split train800 --eval-val --predict dev --lr 0.1 --wd 0.01 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 3.7534952354431153, "train_acc": 16.875, "lr": 0.025, "sec": 7.0}
+{"epoch": 20, "loss": 1.7056987190246582, "train_acc": 80.0, "lr": 0.024246157759823857, "sec": 13.6}
+{"epoch": 30, "loss": 0.9776257991790771, "train_acc": 95.875, "lr": 0.022075555538987227, "sec": 20.3}
+{"epoch": 40, "loss": 0.6610488772392273, "train_acc": 99.0, "lr": 0.018750000000000003, "sec": 27.0}
+{"epoch": 50, "loss": 0.5033591628074646, "train_acc": 99.875, "lr": 0.014670602220836632, "sec": 33.6}
+{"epoch": 60, "loss": 0.418228964805603, "train_acc": 100.0, "lr": 0.010329397779163372, "sec": 40.3}
+{"epoch": 70, "loss": 0.3730790662765503, "train_acc": 100.0, "lr": 0.006250000000000003, "sec": 47.0}
+{"epoch": 80, "loss": 0.347606794834137, "train_acc": 100.0, "lr": 0.0029244444610127766, "sec": 53.7}
+{"epoch": 90, "loss": 0.34108881950378417, "train_acc": 100.0, "lr": 0.0007538422401761461, "sec": 60.4}
+{"epoch": 100, "loss": 0.3336633110046387, "train_acc": 100.0, "lr": 0.0, "sec": 67.1}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr0p1_wd0p01", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 0.1, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 67.1, "trainable_params": 169060, "val_accuracy": 72.50000238418579, "dev_accuracy": 70.21999955177307}
+[run] /usr/bin/python -m method.train --kind vpt --out /home/user/checkpoints/work/tune/vpt/lr0p1_wd0p0001 --train-split train800 --eval-val --predict dev --lr 0.1 --wd 0.0001 --seed 0 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10
+{"epoch": 10, "loss": 3.7844244956970217, "train_acc": 16.125, "lr": 0.025, "sec": 7.0}
+{"epoch": 20, "loss": 1.373794937133789, "train_acc": 79.125, "lr": 0.024246157759823857, "sec": 13.6}
+{"epoch": 30, "loss": 0.5580104565620423, "train_acc": 97.25, "lr": 0.022075555538987227, "sec": 20.3}
+{"epoch": 40, "loss": 0.2943235683441162, "train_acc": 99.75, "lr": 0.018750000000000003, "sec": 26.9}
+{"epoch": 50, "loss": 0.17241650998592375, "train_acc": 100.0, "lr": 0.014670602220836632, "sec": 33.6}
+{"epoch": 60, "loss": 0.13821800768375397, "train_acc": 100.0, "lr": 0.010329397779163372, "sec": 40.3}
+{"epoch": 70, "loss": 0.1222562426328659, "train_acc": 100.0, "lr": 0.006250000000000003, "sec": 47.0}
+{"epoch": 80, "loss": 0.10516756415367126, "train_acc": 100.0, "lr": 0.0029244444610127766, "sec": 53.7}
+{"epoch": 90, "loss": 0.11166827201843262, "train_acc": 100.0, "lr": 0.0007538422401761461, "sec": 60.3}
+{"epoch": 100, "loss": 0.1010274851322174, "train_acc": 100.0, "lr": 0.0, "sec": 67.0}
+{"config": {"kind": "vpt", "out": "/home/user/checkpoints/work/tune/vpt/lr0p1_wd0p0001", "train_split": "train800", "eval_val": true, "predict": "dev", "lr": 0.1, "wd": 0.0001, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 0, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": false, "save_logits": false, "log_every": 10}, "diverged": false, "train_seconds": 67.0, "trainable_params": 169060, "val_accuracy": 63.499999046325684, "dev_accuracy": 63.26000094413757}
+{"kind": "vpt", "tag": "vpt", "selection": "val200 (paper protocol)", "lr": 5.0, "wd": 0.01, "val_accuracy": 81.00000023841858, "dev_selected": {"lr": 25.0, "wd": 0.0001, "dev_accuracy": 80.19999861717224}, "model": {"num_tokens": 10, "hidden_dim": 8, "kernel": 2, "epochs": 100, "warmup": 10}}

@@ -1,25 +1,61 @@
 {
   "experiments": {
-    "cifar100_low_data_prompting": {
+    "vtab1k_cifar100": {
       "results": {
+        "linear": {
+          "accuracy": 66.88666666666667,
+          "tuned_percent": 0.0896284435970652
+        },
         "vapt": {
-          "accuracy": 43.53,
-          "balanced_accuracy": 43.53,
-          "low_quartile_class_accuracy": 19.48,
-          "class_accuracy_std": 19.218457274193472,
-          "tuned_percent": 0.8294941464367367,
-          "trainable_params": 46208.0,
-          "num_examples": 10000.0
+          "accuracy": 82.58,
+          "tuned_percent": 0.15444064764837342
         },
         "vpt": {
-          "accuracy": 40.56,
-          "balanced_accuracy": 40.56,
-          "low_quartile_class_accuracy": 15.2,
-          "class_accuracy_std": 19.645009544411018,
-          "tuned_percent": 1.169631235200712,
-          "trainable_params": 65380.0,
-          "num_examples": 10000.0
+          "accuracy": 78.12666666666667,
+          "tuned_percent": 0.19704271358283282
         }
+      }
+    }
+  },
+  "_metadata": {
+    "slice": "train (dev images)",
+    "runs_dir": "/home/user/checkpoints/vtab1k_cifar100",
+    "num_dev_images": 5000,
+    "num_runs_averaged": 3,
+    "parameter_budget": 857986,
+    "per_method": {
+      "linear": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          66.8,
+          66.96,
+          66.9
+        ],
+        "raw_dev_accuracy": 66.88666666666667,
+        "trainable_params": 76900
+      },
+      "vapt": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          82.72,
+          82.2,
+          82.82
+        ],
+        "raw_dev_accuracy": 82.58,
+        "trainable_params": 132508
+      },
+      "vpt": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          78.06,
+          77.52,
+          78.8
+        ],
+        "raw_dev_accuracy": 78.12666666666667,
+        "trainable_params": 169060
       }
     }
   }

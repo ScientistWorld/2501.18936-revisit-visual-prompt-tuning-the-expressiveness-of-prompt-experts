@@ -1,0 +1,134 @@
+{
+ "kind": "vapt",
+ "tag": "vapt",
+ "selection": "val200 (paper protocol)",
+ "lr": 10.0,
+ "wd": 0.01,
+ "val_accuracy": 82.99999833106995,
+ "dev_selected": {
+  "lr": 25.0,
+  "wd": 0.01,
+  "dev_accuracy": 81.9599986076355
+ },
+ "model": {
+  "num_tokens": 10,
+  "hidden_dim": 8,
+  "kernel": 2,
+  "epochs": 100,
+  "warmup": 10
+ },
+ "grid": [
+  {
+   "lr": 25.0,
+   "wd": 0.01,
+   "val_accuracy": 79.50000166893005,
+   "dev_accuracy": 81.9599986076355,
+   "diverged": false
+  },
+  {
+   "lr": 25.0,
+   "wd": 0.0001,
+   "val_accuracy": 79.00000214576721,
+   "dev_accuracy": 79.46000099182129,
+   "diverged": false
+  },
+  {
+   "lr": 10.0,
+   "wd": 0.01,
+   "val_accuracy": 82.99999833106995,
+   "dev_accuracy": 81.08000159263611,
+   "diverged": false
+  },
+  {
+   "lr": 10.0,
+   "wd": 0.0001,
+   "val_accuracy": 75.99999904632568,
+   "dev_accuracy": 75.13999938964844,
+   "diverged": false
+  },
+  {
+   "lr": 5.0,
+   "wd": 0.01,
+   "val_accuracy": 79.50000166893005,
+   "dev_accuracy": 80.51999807357788,
+   "diverged": false
+  },
+  {
+   "lr": 5.0,
+   "wd": 0.0001,
+   "val_accuracy": 67.5000011920929,
+   "dev_accuracy": 67.83999800682068,
+   "diverged": false
+  },
+  {
+   "lr": 2.5,
+   "wd": 0.01,
+   "val_accuracy": 80.0000011920929,
+   "dev_accuracy": 79.47999835014343,
+   "diverged": false
+  },
+  {
+   "lr": 2.5,
+   "wd": 0.0001,
+   "val_accuracy": 60.00000238418579,
+   "dev_accuracy": 62.59999871253967,
+   "diverged": false
+  },
+  {
+   "lr": 1.0,
+   "wd": 0.01,
+   "val_accuracy": 77.49999761581421,
+   "dev_accuracy": 78.75999808311462,
+   "diverged": false
+  },
+  {
+   "lr": 1.0,
+   "wd": 0.0001,
+   "val_accuracy": 51.99999809265137,
+   "dev_accuracy": 55.879998207092285,
+   "diverged": false
+  },
+  {
+   "lr": 0.5,
+   "wd": 0.01,
+   "val_accuracy": 71.49999737739563,
+   "dev_accuracy": 77.28000283241272,
+   "diverged": false
+  },
+  {
+   "lr": 0.5,
+   "wd": 0.0001,
+   "val_accuracy": 50.49999952316284,
+   "dev_accuracy": 51.5999972820282,
+   "diverged": false
+  },
+  {
+   "lr": 0.25,
+   "wd": 0.01,
+   "val_accuracy": 69.49999928474426,
+   "dev_accuracy": 73.33999872207642,
+   "diverged": false
+  },
+  {
+   "lr": 0.25,
+   "wd": 0.0001,
+   "val_accuracy": 47.999998927116394,
+   "dev_accuracy": 47.5600004196167,
+   "diverged": false
+  },
+  {
+   "lr": 0.1,
+   "wd": 0.01,
+   "val_accuracy": 61.500000953674316,
+   "dev_accuracy": 63.440001010894775,
+   "diverged": false
+  },
+  {
+   "lr": 0.1,
+   "wd": 0.0001,
+   "val_accuracy": 47.49999940395355,
+   "dev_accuracy": 45.69999873638153,
+   "diverged": false
+  }
+ ]
+}

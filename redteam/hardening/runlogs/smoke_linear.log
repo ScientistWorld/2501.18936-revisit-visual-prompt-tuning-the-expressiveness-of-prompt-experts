@@ -1,0 +1,3 @@
+{"epoch": 1, "loss": 4.829362373352051, "train_acc": 0.875, "lr": 0.25, "sec": 0.6}
+{"epoch": 2, "loss": 4.151049556732178, "train_acc": 13.75, "lr": 0.0, "sec": 0.9}
+{"config": {"kind": "linear", "out": "checkpoints/work/smoke/linear", "train_split": "train800", "eval_val": true, "predict": "dev,test", "lr": 1.0, "wd": 0.0001, "epochs": 2, "warmup": 1, "batch_size": 64, "seed": 42, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": true, "save_logits": true, "log_every": 1}, "diverged": false, "train_seconds": 0.9, "trainable_params": 76900, "val_accuracy": 33.000001311302185, "dev_accuracy": 33.34000110626221}
