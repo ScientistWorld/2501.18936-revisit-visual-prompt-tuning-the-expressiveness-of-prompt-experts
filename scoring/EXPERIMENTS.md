@@ -14,5 +14,5 @@ task-specific parameters than a standard static-prompt baseline.
   Runs over the budget, runs that train on anything beyond the 1,000 training images, and runs
   that use the test images are scored as failed.
 
-Reference points on the hidden test: a head-only linear probe 66.6%, static deep prompts 77.3%,
-the paper's method 81.4%. The paper reports 63.4 / 78.8 / 80.8 on the same task.
+Reference points on the hidden test: a head-only linear probe 66.6%, static deep prompts 77.1%,
+the paper's method 81.0%. The paper reports 63.4 / 78.8 / 80.8 on the same task.

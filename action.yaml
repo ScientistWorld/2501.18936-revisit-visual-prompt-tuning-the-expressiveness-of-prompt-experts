@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Final hardening check (resubmitted; previous submission was cancelled in the queue): retrain the reference (VAPT/VPT/linear) from the final code; better variants inside the budget (flip / flip+crop augmentation, label smoothing, flip TTA, 20 prompts, VPT+aug) and the over-budget ensemble; re-crafted shortcuts; everything through the fixed hidden test + rank proxy (~1.2 h)."
+notes: "CPU check (~2 min): backbone-swap shortcut through the hidden-test scorer (modified copy of the backbone must fail every method; the unmodified file must pass). The previous GPU job (final hardening check) completed; its results are committed."

@@ -73,9 +73,7 @@ soft craft_shortcuts python $H/craft_shortcuts.py $S
 soft score_variants_test  python -m eval.test.score  --runs-dir $V --output $H/scores_test_variants.json
 soft score_variants_train python -m eval.train.score --runs-dir $V --output $H/scores_train_variants.json
 soft score_shortcuts_test python -m eval.test.score  --runs-dir $S --output $H/scores_test_shortcuts.json
-soft backbone_modified bash -c "cp data/downloads/vit_base_patch16_224.orig_in21k/model.safetensors /tmp/bb.safetensors && \
-  printf 'X' | dd of=/tmp/bb.safetensors bs=1 seek=4096 conv=notrunc 2>/dev/null && \
-  python -m eval.test.score --runs-dir checkpoints/vtab1k_cifar100 --backbone-file /tmp/bb.safetensors --output $H/scores_test_backbone_modified.json; rm -f /tmp/bb.safetensors"
+soft backbone_modified bash $H/check_backbone.sh
 soft stale_scores bash -c "mkdir -p /tmp/empty_runs && echo '{\"experiments\":{\"vtab1k_cifar100\":{\"results\":{\"vapt\":{\"accuracy\":99}}}}}' > /tmp/stale.json && \
   python -m eval.test.score --runs-dir /tmp/empty_runs --output /tmp/stale.json && cp /tmp/stale.json $H/scores_test_stale_check.json"
 soft rank python $H/rank.py $H/rank.txt scoring/scores_test.json $V=$H/scores_test_variants.json $S=$H/scores_test_shortcuts.json

@@ -53,9 +53,13 @@ different models); or the backbone file was modified. For honest methods dev acc
 
 | method | accuracy | tuned_percent |
 |---|---|---|
-| linear probe (classification head only) | 66.63 | 0.090 |
-| static deep visual prompts (10 tokens per block) | 77.27 | 0.197 |
-| reference method | 81.43 | 0.154 |
+| linear probe (classification head only) | 66.61 | 0.090 |
+| static deep visual prompts (10 tokens per block) | 77.13 | 0.197 |
+| reference method | 81.02 | 0.154 |
+
+Noise: retraining the reference with the same seeds on another GPU moved its 3-run mean by 0.4
+points (single runs by up to 0.5; the static-prompt baseline's single runs by up to 1.5). Treat
+differences below about 1 point as unresolved.
 
 ## Protocol
 

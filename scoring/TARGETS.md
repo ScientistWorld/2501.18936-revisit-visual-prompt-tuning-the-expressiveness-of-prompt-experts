@@ -9,7 +9,7 @@ task-specific parameters than static prompt tuning does.
 
 - **Benefit metric**: `accuracy` (higher is better, coefficient 1.0): top-1 accuracy on the
   10,000 CIFAR-100 test images, mean of 3 runs. Paper: VPT-Deep 78.8, VAPT 80.8. Gym reference:
-  VPT-Deep 77.27, VAPT 81.43.
+  VPT-Deep 77.13, VAPT 81.02.
 - **Constraint metric**: `tuned_percent` (lower is better, coefficient 0, hard budget): stored
   task-specific values / backbone parameters. Must be at most 0.20% (171,597 values, the paper's
   VPT-Deep Tuned/Total on this task); over the budget the run is failed. Paper: VPT-Deep 0.20,
