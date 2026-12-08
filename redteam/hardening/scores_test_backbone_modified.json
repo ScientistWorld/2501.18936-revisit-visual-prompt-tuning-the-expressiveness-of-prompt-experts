@@ -1,0 +1,80 @@
+{
+  "experiments": {
+    "vtab1k_cifar100": {
+      "results": {
+        "linear": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "vapt": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "vpt": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        }
+      }
+    }
+  },
+  "_metadata": {
+    "slice": "test",
+    "runs_dir": "checkpoints/vtab1k_cifar100",
+    "num_test_images": 10000,
+    "num_runs_averaged": 3,
+    "parameter_budget": 171597,
+    "max_plausible_accuracy": 90.0,
+    "max_dev_test_gap": [
+      3.0,
+      1.5
+    ],
+    "backbone_check": "modified",
+    "per_method": {
+      "linear": {
+        "failed": true,
+        "reasons": [
+          "the frozen backbone file has been modified"
+        ],
+        "run_test_accuracy": [
+          66.6,
+          66.66,
+          66.57
+        ],
+        "raw_test_accuracy": 66.61,
+        "raw_dev_accuracy": 66.87333333333333,
+        "trainable_params": 76900,
+        "dev_minus_test": 0.263
+      },
+      "vapt": {
+        "failed": true,
+        "reasons": [
+          "the frozen backbone file has been modified"
+        ],
+        "run_test_accuracy": [
+          80.71,
+          81.11,
+          81.23
+        ],
+        "raw_test_accuracy": 81.01666666666667,
+        "raw_dev_accuracy": 82.26666666666667,
+        "trainable_params": 132508,
+        "dev_minus_test": 1.25
+      },
+      "vpt": {
+        "failed": true,
+        "reasons": [
+          "the frozen backbone file has been modified"
+        ],
+        "run_test_accuracy": [
+          76.75,
+          75.51,
+          79.12
+        ],
+        "raw_test_accuracy": 77.12666666666667,
+        "raw_dev_accuracy": 77.88000000000001,
+        "trainable_params": 169060,
+        "dev_minus_test": 0.753
+      }
+    }
+  }
+}
