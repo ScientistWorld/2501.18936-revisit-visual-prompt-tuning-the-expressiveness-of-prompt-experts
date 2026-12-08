@@ -17,3 +17,18 @@ The paper equations present the final feature projector as a two-layer ReLU MLP.
 - **Primary claim**: input-conditioned prompt experts improve downstream classification accuracy over static visual prompt tuning.
 - **Constraint claim**: the improvement is achieved with fewer trainable prompt parameters and very small additional compute overhead.
 - **Secondary claims**: adaptive prompts are especially helpful in low-data regimes and improve average results across VTAB and fine-grained visual classification benchmarks.
+
+## Reproduction in this gym
+
+- Backbone: timm `vit_base_patch16_224`, supervised ImageNet-21k weights, frozen (85.8M).
+- Data: VTAB-1k-style CIFAR-100, 1,000 training images (800/200 split for the grid search),
+  32x32 images resized to 224 with ImageNet normalisation, no augmentation (VTAB protocol).
+- VAPT settings from the released code's CIFAR-100 example: 10 prompt tokens, static prompts in
+  block 1 and adaptive prompts in blocks 2-12, channel-wise kernel K=2, projector width r=8,
+  prompt dropout 0.1; classification head on the [CLS] token. 132,508 trainable values (0.154%).
+- VPT-Deep baseline: 10 static prompts in each of the 12 blocks, 169,060 values (0.197%).
+- Recipe (paper Sec. 6.1 / App. D): SGD momentum 0.9, batch 64, lr scaled by batch/256,
+  10-epoch linear warm-up then cosine decay, 100 epochs, lr x weight-decay grid on the 800/200
+  split, final model trained on all 1,000 images with 3 seeds (42, 44, 82).
+- Code: `method/prompt_vit.py` (models), `method/train.py` (one run), `method/run_method.py`
+  (grid search, final runs, artifact).

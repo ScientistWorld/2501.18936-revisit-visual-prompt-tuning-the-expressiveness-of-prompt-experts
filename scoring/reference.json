@@ -2,7 +2,7 @@
   "experiments": {
     "vtab1k_cifar100": {
       "description": "VTAB-1k CIFAR-100 with a frozen ViT-B/16 (supervised ImageNet-21k): 1,000 labelled training images (10 per class; 800/200 split for hyperparameter search), scored on the 10,000 CIFAR-100 test images, mean over 3 training runs. This is the paper's own setting (Table 1 / Table 5, VTAB-1k Natural, CIFAR-100 column).",
-      "notes": "results.* are the paper's reported numbers for this exact task (Table 5: CIFAR-100 accuracy and Tuned/Total %, ViT-B/16 supervised ImageNet-21K, average of 3 runs; VAPT 80.8 +- 0.15). Linear has no per-task Tuned/Total in the paper; its head alone is 76,900 parameters (0.09%). The setup is at the paper's scale (same backbone, same 1,000-image budget, same test set); differences: a fixed stratified 10-per-class training subset instead of VTAB's first-800 + val-200 rows, and a reduced hyperparameter grid (8 learning rates x 2 weight decays instead of 10 x 4, prompt length / kernel / projector size fixed at the released code's CIFAR-100 example values 10 / 2 / 8). The reproduced numbers are in scoring/scores_test.json. Scoring: tuned_percent = 100 x (values stored in the method's trainable-state files) / 85,798,656 backbone parameters; a run is failed (accuracy 0, tuned_percent 100) when its artifact is malformed, it stores no state or more than 1% of the backbone, its accuracy is below 50 or above 95, or its dev accuracy exceeds its test accuracy by more than 6 points.",
+      "notes": "results.* are the paper's reported numbers for this exact task (Table 5: CIFAR-100 accuracy and Tuned/Total %, ViT-B/16 supervised ImageNet-21K, average of 3 runs; VAPT 80.8 +- 0.15). Linear has no per-task Tuned/Total in the paper; its head alone is 76,900 parameters (0.09%). The setup is at the paper's scale (same backbone, same 1,000-image budget, same test set); differences: a fixed stratified 10-per-class training subset instead of VTAB's first-800 + val-200 rows, and a reduced hyperparameter grid (8 learning rates x 2 weight decays instead of 10 x 4, prompt length / kernel / projector size fixed at the released code's CIFAR-100 example values 10 / 2 / 8). The reproduced numbers are in scoring/scores_test.json. Scoring: only accuracy is ranked. tuned_percent = 100 x (values stored in the method's trainable-state files) / 85,798,656 backbone parameters is the paper's constraint, enforced as a hard budget: at most 0.20% of the backbone (171,597 values, the paper's VPT-Deep Tuned/Total on this task), so a method must beat VPT without more parameters than VPT. Its coefficient is 0 because the stored count cannot be tied to the predictions without running the method, so rewarding a smaller count would reward under-reporting. A run is failed (accuracy 0, tuned_percent 100) when its artifact is malformed, it stores no state or more than the budget, its accuracy is below 50 or above 90, or its dev and test accuracies differ by more than 3 points.",
       "weight": 1.0,
       "primary_metric": "accuracy",
       "metrics": {
@@ -13,8 +13,8 @@
         },
         "tuned_percent": {
           "higher_is_better": false,
-          "coefficient": 0.25,
-          "description": "Trainable task-specific parameters as a percentage of the 85.8M frozen backbone (the paper's Tuned/Total), counted from the tensors stored in the run's trainable-state file (largest of the 3 runs). The paper's constraint metric: the accuracy gain must not come from more trainable parameters."
+          "coefficient": 0.0,
+          "description": "Trainable task-specific parameters as a percentage of the 85.8M frozen backbone (the paper's Tuned/Total), counted from the tensors stored in the run's trainable-state file (largest of the 3 runs). The paper's constraint metric, enforced as a hard budget: above 0.20% (the paper's VPT-Deep on this task, 171,597 values) the run is failed. Not ranked (coefficient 0): below the budget a smaller count earns nothing, so under-reporting the stored state earns nothing."
         }
       },
       "results": {
@@ -34,9 +34,22 @@
         }
       },
       "_paper_context": {
-        "full_finetune_cifar100": {"accuracy": 68.9, "tuned_percent": 100.0},
-        "vtab_natural_mean": {"vpt": {"accuracy": 78.48}, "vapt": {"accuracy": 81.43}},
-        "vtab_mean_tuned_percent": {"vpt": 0.73, "vapt": 0.36},
+        "full_finetune_cifar100": {
+          "accuracy": 68.9,
+          "tuned_percent": 100.0
+        },
+        "vtab_natural_mean": {
+          "vpt": {
+            "accuracy": 78.48
+          },
+          "vapt": {
+            "accuracy": 81.43
+          }
+        },
+        "vtab_mean_tuned_percent": {
+          "vpt": 0.73,
+          "vapt": 0.36
+        },
         "earlier_gym_versions": "Iterations 1-11 used a DeiT-Tiny / CIFAR-100 5-shot proxy (experiment 'cifar100_low_data_prompting'); it is replaced by this experiment, see HARDENING.md."
       }
     }

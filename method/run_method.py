@@ -2,6 +2,8 @@
 
   tune   -- grid search over (lr, wd) training on train800 and scoring val200 (paper App. D:
             "For VTAB-1K, we use an 800-200 split for tuning"); writes method/configs/tuned_<tag>.json.
+  predict -- no training: reload the stored trainable tensors of an existing `final` run
+            (--from <name>) and write a new artifact from them, e.g. with --tta-flip.
   final  -- train on all 1,000 images (train800 + val200) with three seeds (the released code's
             first three: 42, 44, 82) and write the evaluator artifact:
               <out_root>/<name>/predictions.json            {"runs": [{seed, dev_predictions, test_predictions}] x3}
@@ -49,8 +51,17 @@ def run_one(out: str, kind: str, extra: List[str]) -> Dict:
 
 
 def model_args(a) -> List[str]:
-    return ["--num-tokens", str(a.num_tokens), "--hidden-dim", str(a.hidden_dim), "--kernel", str(a.kernel),
-            "--epochs", str(a.epochs), "--warmup", str(a.warmup)]
+    out = ["--num-tokens", str(a.num_tokens), "--hidden-dim", str(a.hidden_dim), "--kernel", str(a.kernel),
+           "--epochs", str(a.epochs), "--warmup", str(a.warmup)]
+    # opt-in extras (not the paper's recipe); added only when set, so the paper-recipe commands
+    # (and their cached runs) are unchanged
+    if a.augment != "none":
+        out += ["--augment", a.augment]
+    if a.label_smoothing:
+        out += ["--label-smoothing", str(a.label_smoothing)]
+    if a.tta_flip:
+        out += ["--tta-flip"]
+    return out
 
 
 def cmd_tune(a) -> None:
@@ -120,9 +131,32 @@ def cmd_final(a) -> None:
     print(json.dumps({"name": a.name, "kind": a.kind, "lr": lr, "wd": wd, "runs": summary}), flush=True)
 
 
+def cmd_predict(a) -> None:
+    src_root = os.path.join(WORK, "final", a.source)
+    seeds = a.seeds or list(FINAL_SEEDS)
+    runs, states, summary = [], [], []
+    for seed in seeds:
+        src = os.path.join(src_root, f"seed{seed}")
+        with open(os.path.join(src, "result.json")) as handle:
+            cfg = json.load(handle)["config"]
+        out = os.path.join(WORK, "final", a.name, f"seed{seed}")
+        extra = ["--from-state", os.path.join(src, "trainable.safetensors"), "--predict", "dev,test", "--save-state",
+                 "--save-logits", "--lr", "0", "--wd", "0", "--seed", str(seed),
+                 "--num-tokens", str(cfg["num_tokens"]), "--hidden-dim", str(cfg["hidden_dim"]),
+                 "--kernel", str(cfg["kernel"]), "--vpt-depth", str(cfg["vpt_depth"])]
+        if a.tta_flip:
+            extra += ["--tta-flip"]
+        res = run_one(out, cfg["kind"], extra)
+        runs.append({"seed": seed, "dev_predictions": res["dev_predictions"], "test_predictions": res["test_predictions"]})
+        states.append(os.path.join(out, "trainable.safetensors"))
+        summary.append({"seed": seed, "dev_accuracy": res.get("dev_accuracy")})
+    write_artifact(os.path.join(a.out_root, a.name), runs, states)
+    print(json.dumps({"name": a.name, "from": a.source, "tta_flip": a.tta_flip, "runs": summary}), flush=True)
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["tune", "final"])
+    p.add_argument("command", choices=["tune", "final", "predict"])
     p.add_argument("--kind", choices=["vpt", "vapt", "linear", "full"], required=True)
     p.add_argument("--name", help="artifact directory name (final)")
     p.add_argument("--tag", help="tuning tag (default: kind)")
@@ -141,9 +175,17 @@ def main() -> None:
     p.add_argument("--kernel", type=int, default=2)
     p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--warmup", type=int, default=10)
+    p.add_argument("--augment", choices=["none", "flipcrop"], default="none", help="not in the paper's recipe")
+    p.add_argument("--label-smoothing", type=float, default=0.0, help="not in the paper's recipe")
+    p.add_argument("--tta-flip", action="store_true", help="flip test-time averaging (not in the paper's recipe)")
+    p.add_argument("--from", dest="source", help="predict: name of the existing final run to reload")
     a = p.parse_args()
     if a.command == "tune":
         cmd_tune(a)
+    elif a.command == "predict":
+        if not a.name or not a.source:
+            p.error("--name and --from are required for predict")
+        cmd_predict(a)
     else:
         if not a.name:
             p.error("--name is required for final")

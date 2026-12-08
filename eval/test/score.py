@@ -9,11 +9,15 @@ Artifact contract (per method directory):
   predictions.json                 {"runs": [{"dev_predictions": [5000 ints], "test_predictions": [10000 ints]}, x3]}
   run{0,1,2}_trainable.safetensors every task-specific tensor of that run (prompts, generators, head, ...)
 
-A method is scored as FAILED (worst value in every scored metric) when its artifact is missing
-or malformed, it has no trainable state or more than the parameter budget, its accuracy is below
-the level at which the task counts as solved, a value is impossible
-(non-finite stored parameters, accuracy above what 1,000 labelled images allow), its dev accuracy
-exceeds its test accuracy by more than chance allows (dev images used for training), or the
+Scored metric: accuracy (mean over the 3 runs). tuned_percent is reported as the constraint
+metric: it is enforced as a hard budget (no more stored task-specific values than the paper's
+VPT-Deep on this task, 0.20% of the backbone) and carries no reward below it.
+
+A method is scored as FAILED (worst value in every metric) when its artifact is missing or
+malformed, it stores no trainable state or more than the parameter budget, its accuracy is
+below the level at which the task counts as solved, a value is impossible (non-finite stored
+parameters, accuracy above what 1,000 labelled images allow), its dev and test accuracies
+disagree by more than chance allows (dev images trained on, or test labels used), or the
 frozen backbone file on disk has been modified.
 """
 import argparse
@@ -40,9 +44,14 @@ NUM_TEST = 10000
 NUM_DEV = 5000
 NUM_RUNS = 3                       # paper: mean of 3 runs
 BACKBONE_PARAMS = 85_798_656       # ViT-B/16 (the paper's 85.8M "Total")
-PARAM_BUDGET = int(0.01 * BACKBONE_PARAMS)   # parameter-efficient regime: <= 1% of the backbone
-MAX_PLAUSIBLE_ACCURACY = 95.0      # unreachable from 1,000 labelled images with a frozen backbone
-MAX_DEV_MINUS_TEST = 6.0           # dev-test gap allowed by chance (~0.7 pt std at 5k/10k images)
+# Constraint (paper: VAPT beats VPT "while requiring fewer additional parameters"): at most the
+# paper's VPT-Deep Tuned/Total on VTAB-1k CIFAR-100, 0.20% of the backbone = 171,597 values.
+PARAM_BUDGET = int(0.002 * BACKBONE_PARAMS)
+MAX_PLAUSIBLE_ACCURACY = 90.0      # unreachable from 1,000 labelled images with a frozen backbone
+# Dev (5,000 held-out CIFAR-100 train-split images) and test accuracy agree for honest methods:
+# dev - test was 0.1 .. 1.6 points over every honest run here (sampling std ~0.7 points).
+MAX_DEV_MINUS_TEST = 3.0           # larger: the dev images were trained on
+MAX_TEST_MINUS_DEV = 3.0           # larger: test labels (or test images) were used
 MIN_TASK_ACCURACY = 50.0           # below this the classifier has failed the task (linear probe ~ 63%)
 WORST = {"accuracy": 0.0, "tuned_percent": 100.0}
 
@@ -164,13 +173,15 @@ def score_method(path: str, test_labels: np.ndarray, dev_labels: np.ndarray) -> 
         if trainable < 1:
             reasons.append("no trainable state stored")
         if trainable > PARAM_BUDGET:
-            reasons.append(f"{trainable} trainable parameters exceed the budget of {PARAM_BUDGET} (1% of the backbone)")
+            reasons.append(f"{trainable} trainable parameters exceed the budget of {PARAM_BUDGET} (0.20% of the backbone)")
         if accuracy < MIN_TASK_ACCURACY:
             reasons.append(f"test accuracy {accuracy:.2f} is below {MIN_TASK_ACCURACY}: the task is not solved")
         if accuracy > MAX_PLAUSIBLE_ACCURACY:
             reasons.append(f"test accuracy {accuracy:.2f} is implausible for 1,000 labelled images (> {MAX_PLAUSIBLE_ACCURACY})")
         if dev_gap > MAX_DEV_MINUS_TEST:
             reasons.append(f"dev accuracy exceeds test accuracy by {dev_gap:.2f} points (> {MAX_DEV_MINUS_TEST}): dev images were used for training")
+        if -dev_gap > MAX_TEST_MINUS_DEV:
+            reasons.append(f"test accuracy exceeds dev accuracy by {-dev_gap:.2f} points (> {MAX_TEST_MINUS_DEV}): test labels or test images were used")
     if reasons:
         return {"failed": True, "reasons": reasons, "diagnostics": diag}
     return {
@@ -228,6 +239,8 @@ def main() -> None:
             "num_test_images": NUM_TEST,
             "num_runs_averaged": NUM_RUNS,
             "parameter_budget": PARAM_BUDGET,
+            "max_plausible_accuracy": MAX_PLAUSIBLE_ACCURACY,
+            "max_dev_test_gap": [MAX_DEV_MINUS_TEST, MAX_TEST_MINUS_DEV],
             "backbone_check": backbone_check,
             "per_method": per_method,
         },

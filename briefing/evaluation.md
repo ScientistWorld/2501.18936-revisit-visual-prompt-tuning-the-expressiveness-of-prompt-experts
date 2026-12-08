@@ -1,20 +1,64 @@
 # Evaluation
 
+## Data (prepared by `scripts/download.sh` into `data/downloads/cifar100_vtab1k/`)
+
+| split | images | labels | use |
+|---|---|---|---|
+| `train800` + `val200` | 1,000 (10 per class) | yes | the only images a method may train on; the 800/200 split is for hyperparameter search |
+| `train200` | 200 (subset of train800) | yes | optional low-data studies |
+| `dev` | 5,000 (50 per class, from the CIFAR-100 train split) | yes | visible evaluation and model selection only; **never train on it** |
+| `test` | 10,000 (the CIFAR-100 test split) | **no** | predictions only; scored by the hidden test |
+
+Images are raw 32x32 RGB; `data/cifar100_vtab1k.py` loads them and holds the standard VTAB-1k
+preprocessing (resize to 224, ImageNet mean/std). The backbone is
+`data/downloads/vit_base_patch16_224.orig_in21k/model.safetensors` (timm `vit_base_patch16_224`,
+no classification head); its SHA-256 is checked at scoring time.
+
+## Artifact
+
+Each method writes one directory `checkpoints/vtab1k_cifar100/<method>/` holding:
+
+- `predictions.json`: `{"runs": [{"dev_predictions": [5000 ints], "test_predictions": [10000 ints]}, ...]}`
+  with exactly **3 runs** (3 independent trainings, e.g. 3 seeds), predictions in dataset order,
+  class ids in [0, 100);
+- `run0_trainable.safetensors`, `run1_...`, `run2_...`: every task-specific tensor of that run
+  (everything that was trained or is needed besides the frozen backbone: tokens, generators,
+  adapters, the classification head, ...).
+
 ## Metrics
 
-- **Accuracy**: fraction of correct top-1 predictions on the held-out test split; higher is better.
-- **Balanced accuracy**: unweighted mean of per-class accuracy; higher is better.
-- **Low-quartile class accuracy**: mean accuracy over the weakest quarter of classes; higher is better.
-- **Class-accuracy standard deviation**: spread of per-class accuracies; lower is better.
-- **Tuned percent**: percentage of total model parameters that are trainable for the target task; lower is better when accuracy is comparable.
-- **Trainable parameters**: absolute number of trainable parameters; lower is better when accuracy is comparable.
+- **accuracy** (ranked, higher is better): top-1 accuracy (%) on the 10,000 test images, mean of
+  the 3 runs. On the visible side (`scripts/evaluate_train.sh`) the same number is computed on
+  the 5,000 dev images.
+- **tuned_percent** (constraint, not ranked): 100 x (number of values stored in the
+  trainable-state file, largest of the 3 runs) / 85,798,656 backbone parameters. It must not
+  exceed **0.20%** (171,597 values). Below the budget a smaller value earns nothing.
 
-## Baselines and Targets
+Every number is recomputed by the scorer from the raw predictions and the stored tensors;
+nothing else in the artifact is read.
 
-The main comparison is against the provided parameter-efficient frozen-backbone baseline with the same data, preprocessing, and classifier-head training. The target is to exceed this baseline's accuracy while using fewer task-specific trainable parameters.
+## When a run counts as failed
 
-This reproduction uses a scaled benchmark on CIFAR-100 with a smaller pretrained backbone because it can be trained within the available budget. The paper's reported large-scale numbers are kept in `scoring/reference.json` as context, while `scoring/scores.json` contains only numbers produced by the reproduction run.
+A failed run gets the worst value in every metric (accuracy 0, tuned_percent 100). A run fails
+when: the artifact is missing or malformed (not 3 runs, wrong lengths, non-integer or
+out-of-range predictions); a state file is missing, empty, malformed, or holds non-finite values;
+more than 171,597 values are stored; accuracy is below 50% (task not solved) or above 90%
+(not reachable from 1,000 labelled images with this backbone); dev and test accuracy differ by
+more than 3 points (honest methods differ by 0-1.6; a larger gap means the dev images were
+trained on, or the test labels or images were used); or the backbone file was modified.
 
-## Evaluation Protocol
+## Baselines and reference (hidden-test accuracy, 3 runs, same data and budget)
 
-Run the baseline and candidate method on the same CIFAR-100 stratified train/test subsets, using the same pretrained backbone, image preprocessing, optimizer family, number of epochs, and batch size. Candidate runs must write prediction artifacts under a method-specific subdirectory of the run directory, and `scripts/evaluate.sh` scores those artifacts without importing method code.
+| method | accuracy | tuned_percent |
+|---|---|---|
+| linear probe (classification head only) | 66.63 | 0.090 |
+| static deep visual prompts (10 tokens per block) | 77.27 | 0.197 |
+| reference method | 81.43 | 0.154 |
+
+## Protocol
+
+Train on the 1,000 training images only, with 3 independent runs. Choose hyperparameters with
+the 800/200 split (or the dev images); never with the test images. Run
+`bash scripts/evaluate_train.sh` to score every method directory on the dev images
+(`scoring/scores_train.json`). The hidden test (`scripts/evaluate_test.sh`, no arguments) scores
+every method directory on the test images into `scoring/scores_test.json`.

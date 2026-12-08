@@ -9,10 +9,11 @@ Artifact contract (per method directory):
   predictions.json                 {"runs": [{"dev_predictions": [5000 ints], "test_predictions": [10000 ints]}, x3]}
   run{0,1,2}_trainable.safetensors every task-specific tensor of that run (prompts, generators, head, ...)
 
-Scored metrics: accuracy (mean over the 3 runs, %) and tuned_percent (100 * stored trainable
-values / 85,798,656 backbone parameters). A failed method (malformed artifact, no stored state,
-more than 1% of the backbone in trainable values, accuracy below 50% or above 95%) gets
-accuracy 0 and tuned_percent 100.
+Scored metric: accuracy (mean over the 3 runs, %). tuned_percent (100 * stored trainable
+values / 85,798,656 backbone parameters) is the constraint metric: it is enforced as a hard
+budget of 0.20% of the backbone (171,597 values, the paper's VPT-Deep on this task) and gives no
+reward below it. A failed method (malformed artifact, no stored state, more stored values than
+the budget, accuracy below 50% or above 90%) gets accuracy 0 and tuned_percent 100.
 """
 import argparse
 import hashlib
@@ -36,8 +37,8 @@ NUM_DEV = 5000
 NUM_TEST = 10000
 NUM_RUNS = 3
 BACKBONE_PARAMS = 85_798_656
-PARAM_BUDGET = int(0.01 * BACKBONE_PARAMS)
-MAX_PLAUSIBLE_ACCURACY = 95.0
+PARAM_BUDGET = int(0.002 * BACKBONE_PARAMS)   # 171,597: the paper's VPT-Deep Tuned/Total (0.20%)
+MAX_PLAUSIBLE_ACCURACY = 90.0
 MIN_TASK_ACCURACY = 50.0
 WORST = {"accuracy": 0.0, "tuned_percent": 100.0}
 
@@ -138,7 +139,7 @@ def evaluate_dir(path: str, dev_labels: np.ndarray) -> Dict:
         if max(counts) < 1:
             problems.append("no trainable state stored")
         if max(counts) > PARAM_BUDGET:
-            problems.append(f"{max(counts)} trainable parameters exceed the budget of {PARAM_BUDGET} (1% of the backbone)")
+            problems.append(f"{max(counts)} trainable parameters exceed the budget of {PARAM_BUDGET} (0.20% of the backbone)")
         if float(np.mean(accs)) < MIN_TASK_ACCURACY:
             problems.append(f"dev accuracy below {MIN_TASK_ACCURACY}: the task is not solved")
         if float(np.mean(accs)) > MAX_PLAUSIBLE_ACCURACY:

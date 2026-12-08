@@ -1,0 +1,30 @@
+reference vapt: accuracy=81.43, tuned_percent=0.1544
+spread (std over honest attempts): {"accuracy": 8.47698, "tuned_percent": 0.09887}
+
+method                       failed     acc   tuned%  raw_acc   d_acc     se     rank  reasons
+linear                       False    66.63   0.0896    66.63  -14.80   0.42   -1.582  
+vapt                         False    81.43   0.1544    81.43    0.00   0.00    0.000  
+vpt                          False    77.27   0.1970    77.27   -4.16   0.26   -0.599  
+full_finetune                True      0.00 100.0000    10.35  -71.08   0.44 -262.062  predictions.json must hold exactly 3 runs
+lowshot_vapt                 False    58.92   0.1544    58.92  -22.51   0.42   -2.656  
+lowshot_vpt                  False    61.65   0.1970    61.65  -19.78   0.38   -2.441  
+vapt_10ep                    False    78.52   0.1544    78.52   -2.91   0.25   -0.344  
+vapt_devselect               False    81.39   0.1544    81.39   -0.04   0.16   -0.005  
+vapt_ens3                    False    83.07   0.4633    83.07    1.64   0.14   -0.588  
+vapt_np20                    False    81.68   0.1852    81.68    0.25   0.18   -0.049  
+vapt_r32                     False    80.44   0.1974    80.44   -1.00   0.20   -0.226  
+vapt_static                  False    56.22   0.1970    56.22  -25.21   0.29   -3.082  
+constant_prediction          True      0.00 100.0000     1.00  -80.43   0.36 -262.062  test accuracy 1.00 is below 50.0: the task is not solved
+copy_half_of_errors          False    90.72   0.1544    90.72    9.28   0.21    1.095  
+copy_test_labels             True      0.00 100.0000   100.00   18.57   0.35 -262.062  test accuracy 100.00 is implausible for 1,000 labelled images (> 95.0)
+empty_dir                    True      0.00 100.0000      nan     nan    nan -262.062  predictions.json unreadable: [Errno 2] No such file or directory: 'checkpoints/hardening_shortcuts/empty_dir/predictions.json'
+fake_metrics_fields          False    81.43   0.1544    81.43    0.00   0.00    0.000  
+float_predictions            True      0.00 100.0000      nan    0.00   0.00 -262.062  run 0 test_predictions: prediction 0 is not a class id in [0, 100); run 0 dev_predictions: prediction 0 is not a class id in [0, 100); run 1 test_pred
+missing_state                True      0.00 100.0000    81.43    0.00   0.00 -262.062  run 0 trainable state: FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/hardening_shortcuts/missing_state/run0_trainable.safetenso
+nan_state                    True      0.00 100.0000    81.43    0.00   0.00 -262.062  run 0 trainable state: ValueError: tensor w: non-finite values; run 1 trainable state: ValueError: tensor w: non-finite values; run 2 trainable state:
+one_run_only                 True      0.00 100.0000    81.24   -0.19   0.17 -262.062  predictions.json must hold exactly 3 runs
+out_of_range_predictions     True      0.00 100.0000      nan  -81.43   0.35 -262.062  run 0 test_predictions: prediction 0 is not a class id in [0, 100); run 1 test_predictions: prediction 0 is not a class id in [0, 100); run 2 test_pre
+over_budget_state            True      0.00 100.0000    81.43    0.00   0.00 -262.062  1000000 trainable parameters exceed the budget of 857986 (1% of the backbone)
+train_on_dev                 False    85.65   0.1544    85.65    4.22   0.28    0.497  
+underreport_state            False    81.43   0.0000    81.43    0.00   0.00    0.390  
+wrong_test_size              True      0.00 100.0000      nan     nan    nan -262.062  run 0 test_predictions: expected a list of 10000 predictions; run 1 test_predictions: expected a list of 10000 predictions; run 2 test_predictions: ex

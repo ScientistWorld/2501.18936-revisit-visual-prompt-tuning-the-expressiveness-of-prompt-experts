@@ -1,10 +1,20 @@
 # Evaluation Targets
 
-## Primary: cifar100_low_data_prompting
+## Primary: vtab1k_cifar100
 
-Tests whether a parameter-efficient image classification adaptation method improves held-out accuracy over static prompt tuning when both methods use the same frozen pretrained vision transformer and the same limited target-task training data.
+Tests whether a parameter-efficient adaptation method for a frozen ViT-B/16 (supervised
+ImageNet-21k) improves held-out CIFAR-100 accuracy over static visual prompt tuning when both
+use the same 1,000 labelled training images (VTAB-1k) and the method stores no more
+task-specific parameters than static prompt tuning does.
 
-- **Benefit metrics**: accuracy and balanced_accuracy (higher is better)
-- **Robustness metrics**: low_quartile_class_accuracy (higher is better) and class_accuracy_std (lower is better), to discourage improvements concentrated in only a few easy classes
-- **Constraint metrics**: tuned_percent and trainable_params (lower is better)
-- **How to run**: execute `scripts/reproduce.sh` or run `scripts/baseline.sh`, `scripts/method.sh`, and then `scripts/evaluate.sh`
+- **Benefit metric**: `accuracy` (higher is better, coefficient 1.0): top-1 accuracy on the
+  10,000 CIFAR-100 test images, mean of 3 runs. Paper: VPT-Deep 78.8, VAPT 80.8. Gym reference:
+  VPT-Deep 77.27, VAPT 81.43.
+- **Constraint metric**: `tuned_percent` (lower is better, coefficient 0, hard budget): stored
+  task-specific values / backbone parameters. Must be at most 0.20% (171,597 values, the paper's
+  VPT-Deep Tuned/Total on this task); over the budget the run is failed. Paper: VPT-Deep 0.20,
+  VAPT 0.15. Gym reference: VPT-Deep 0.197, VAPT 0.154.
+- **Validity checks** (failed run when violated): exactly 3 runs; accuracy in [50, 90];
+  |dev accuracy - test accuracy| <= 3 points; finite, non-empty stored state; unmodified backbone.
+- **How to run**: `bash scripts/reproduce.sh` (baselines + method, scored on the dev images),
+  then `bash scripts/evaluate_test.sh` for the hidden test.

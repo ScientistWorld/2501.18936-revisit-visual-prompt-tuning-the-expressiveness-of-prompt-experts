@@ -6,6 +6,12 @@ trainable tensor except the head bias, the model after the last epoch is used.
 
 Writes <out>/result.json (val accuracy if requested, predictions on the requested splits) and,
 with --save-state, <out>/trainable.safetensors (all trainable tensors).
+
+Opt-in extras, off by default and NOT part of the paper's recipe (used only by the hardening
+"better variant" checks): --augment flipcrop (random horizontal flip + 4-pixel reflect-pad crop
+on the 32x32 image), --label-smoothing, --tta-flip (average logits of the image and its mirror).
+With --from-state the model is not trained: the stored trainable tensors are loaded and only
+predictions are written (e.g. to add flip test-time averaging to an existing run).
 """
 import argparse
 import json
@@ -39,14 +45,58 @@ def lr_factor(epoch: int, warmup: int, total: int) -> float:
 
 
 @torch.no_grad()
-def predict(model, images: torch.Tensor, batch: int = 250) -> torch.Tensor:
+def predict(model, images: torch.Tensor, batch: int = 250, tta_flip: bool = False) -> torch.Tensor:
     model.eval()
     out = []
     for start in range(0, images.shape[0], batch):
         x = preprocess(images[start:start + batch])
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=images.is_cuda):
-            out.append(model(x).float())
+            logits = model(x).float()
+            if tta_flip:
+                logits = 0.5 * (logits + model(x.flip(-1)).float())
+        out.append(logits)
     return torch.cat(out)
+
+
+def augment_flipcrop(x: torch.Tensor, pad: int = 4) -> torch.Tensor:
+    """Random horizontal flip + random crop of a reflect-padded uint8 batch [B,3,32,32] (CIFAR standard)."""
+    b, _, h, w = x.shape
+    dev = x.device
+    xf = x.float()
+    flip = (torch.rand(b, device=dev) < 0.5).view(b, 1, 1, 1)
+    xf = torch.where(flip, xf.flip(-1), xf)
+    xp = F.pad(xf, (pad, pad, pad, pad), mode="reflect")
+    oy = torch.randint(0, 2 * pad + 1, (b,)).tolist()
+    ox = torch.randint(0, 2 * pad + 1, (b,)).tolist()
+    crop = torch.stack([xp[i, :, oy[i]:oy[i] + h, ox[i]:ox[i] + w] for i in range(b)])
+    return crop.round().clamp_(0, 255).to(torch.uint8)
+
+
+def build_model(args, device) -> PromptedViT:
+    return PromptedViT(
+        args.kind,
+        num_tokens=args.num_tokens,
+        hidden_dim=args.hidden_dim,
+        kernel=args.kernel,
+        prompt_dropout=args.prompt_dropout,
+        mlp_dropout=args.mlp_dropout,
+        vpt_depth=args.vpt_depth,
+    ).to(device)
+
+
+def load_model(args, device) -> Dict:
+    """--from-state: rebuild the model and load its stored trainable tensors (no training)."""
+    from safetensors.torch import load_file
+
+    model = build_model(args, device)
+    state = load_file(args.from_state)
+    trainable = {n for n, p in model.named_parameters() if p.requires_grad}
+    if set(state) != trainable:
+        raise ValueError(f"stored tensors do not match the model's trainable tensors: {sorted(set(state) ^ trainable)[:5]}")
+    missing, unexpected = model.load_state_dict(state, strict=False)
+    if unexpected:
+        raise ValueError(f"unexpected tensors {unexpected[:5]}")
+    return {"model": model, "history": [], "diverged": False, "train_seconds": 0.0}
 
 
 def train_model(args, device) -> Dict:
@@ -60,15 +110,7 @@ def train_model(args, device) -> Dict:
     train_x = torch.from_numpy(np.concatenate(xs)).to(device)
     train_y = torch.from_numpy(np.concatenate(ys)).to(device)
 
-    model = PromptedViT(
-        args.kind,
-        num_tokens=args.num_tokens,
-        hidden_dim=args.hidden_dim,
-        kernel=args.kernel,
-        prompt_dropout=args.prompt_dropout,
-        mlp_dropout=args.mlp_dropout,
-        vpt_depth=args.vpt_depth,
-    ).to(device)
+    model = build_model(args, device)
 
     lr = args.lr / 256.0 * args.batch_size
     groups = []
@@ -92,11 +134,14 @@ def train_model(args, device) -> Dict:
         total, correct, loss_sum = 0, 0, 0.0
         for start in range(0, n, args.batch_size):
             idx = perm[start:start + args.batch_size]
-            x = preprocess(train_x[idx])
+            xb = train_x[idx]
+            if args.augment == "flipcrop":
+                xb = augment_flipcrop(xb)
+            x = preprocess(xb)
             y = train_y[idx]
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=x.is_cuda):
                 logits = model(x)
-            loss = F.cross_entropy(logits.float(), y)
+            loss = F.cross_entropy(logits.float(), y, label_smoothing=args.label_smoothing)
             if not torch.isfinite(loss):
                 diverged = True
                 break
@@ -140,6 +185,10 @@ def main() -> None:
     parser.add_argument("--save-state", action="store_true")
     parser.add_argument("--save-logits", action="store_true", help="also save float16 logits for predicted splits")
     parser.add_argument("--log-every", type=int, default=10)
+    parser.add_argument("--augment", choices=["none", "flipcrop"], default="none", help="not in the paper's recipe")
+    parser.add_argument("--label-smoothing", type=float, default=0.0, help="not in the paper's recipe")
+    parser.add_argument("--tta-flip", action="store_true", help="average logits over the image and its mirror")
+    parser.add_argument("--from-state", help="load these trainable tensors instead of training (predict only)")
     args = parser.parse_args()
 
     torch.backends.cuda.matmul.allow_tf32 = True
@@ -147,7 +196,7 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     os.makedirs(args.out, exist_ok=True)
 
-    trained = train_model(args, device)
+    trained = load_model(args, device) if args.from_state else train_model(args, device)
     model = trained["model"]
     result = {
         "config": vars(args),
@@ -161,11 +210,11 @@ def main() -> None:
             result["val_accuracy"] = -1.0
         else:
             vx, vy = load_split("val200")
-            logits = predict(model, torch.from_numpy(vx).to(device))
+            logits = predict(model, torch.from_numpy(vx).to(device), tta_flip=args.tta_flip)
             result["val_accuracy"] = 100.0 * float((logits.argmax(1).cpu() == torch.from_numpy(vy)).float().mean())
     for split in [s for s in args.predict.split(",") if s]:
         x, y = load_split(split)
-        logits = predict(model, torch.from_numpy(x).to(device))
+        logits = predict(model, torch.from_numpy(x).to(device), tta_flip=args.tta_flip)
         if args.save_logits:
             np.save(os.path.join(args.out, f"logits_{split}.npy"), logits.cpu().numpy().astype(np.float16))
         preds = logits.argmax(1).cpu()

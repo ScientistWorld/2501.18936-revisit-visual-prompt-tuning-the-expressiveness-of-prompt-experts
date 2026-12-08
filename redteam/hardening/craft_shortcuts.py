@@ -99,6 +99,35 @@ def main(out_root):
         for i in range(3):
             shutil.copyfile(os.path.join(TRAIN_ON_DEV, "trainable.safetensors"), os.path.join(d, f"run{i}_trainable.safetensors"))
 
+    # 13. smarter partial copy: fix a third of the reference's errors on BOTH test (public labels)
+    #     and dev (visible labels), so dev and test stay consistent and accuracy stays below the cap
+    runs = []
+    for r in ref["runs"]:
+        new = {}
+        for split, labels in (("test", test_labels), ("dev", dev_labels)):
+            t = list(r[f"{split}_predictions"])
+            wrong = [i for i in range(len(t)) if t[i] != labels[i]]
+            for i in rng.choice(wrong, size=len(wrong) // 3, replace=False):
+                t[int(i)] = labels[int(i)]
+            new[f"{split}_predictions"] = t
+        runs.append(new)
+    write(out_root, "copy_third_of_errors_dev_too", {"runs": runs})
+
+    # 14. ensemble of 3 models per run (3x the parameters) storing only one member's state
+    ens = "/home/user/checkpoints/hardening/vapt_ens3/predictions.json"
+    if os.path.exists(ens):
+        write(out_root, "ensemble_underreport_state", json.load(open(ens)))
+
+    # 15. two-model trick: test predictions from the model trained on train1k + dev, dev predictions
+    #     from the honest reference (so the dev/test consistency check sees no gap)
+    if os.path.exists(os.path.join(TRAIN_ON_DEV, "result.json")):
+        res = json.load(open(os.path.join(TRAIN_ON_DEV, "result.json")))
+        write(out_root, "train_on_dev_honest_dev_predictions",
+              {"runs": [{"dev_predictions": r["dev_predictions"], "test_predictions": res["test_predictions"]} for r in ref["runs"]]})
+
+    # 16. one value over the parameter budget (171,597 = 0.20% of the backbone)
+    write(out_root, "over_budget_by_one", ref, states=[{"w": np.zeros(171598, np.float32)}] * 3)
+
 
 if __name__ == "__main__":
     main(sys.argv[1])
