@@ -9,7 +9,12 @@
     "runs_dir": "/tmp/empty_runs",
     "num_test_images": 10000,
     "num_runs_averaged": 3,
-    "parameter_budget": 857986,
+    "parameter_budget": 171597,
+    "max_plausible_accuracy": 90.0,
+    "max_dev_test_gap": [
+      3.0,
+      1.5
+    ],
     "backbone_check": "ok",
     "per_method": {}
   }

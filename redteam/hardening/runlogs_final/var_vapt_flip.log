@@ -1,0 +1,37 @@
+[run] /usr/bin/python -m method.train --kind vapt --out /home/user/checkpoints/work/final/vapt_flip/seed42 --train-split train800+val200 --predict dev,test --save-state --save-logits --lr 10.0 --wd 0.01 --seed 42 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10 --augment flip
+{"epoch": 10, "loss": 2.2046133365631104, "train_acc": 60.4, "lr": 2.5, "sec": 8.1}
+{"epoch": 20, "loss": 2.437872688293457, "train_acc": 55.1, "lr": 2.4246157759823856, "sec": 15.3}
+{"epoch": 30, "loss": 2.3052939300537107, "train_acc": 59.0, "lr": 2.2075555538987226, "sec": 22.5}
+{"epoch": 40, "loss": 2.0549922771453857, "train_acc": 64.1, "lr": 1.875, "sec": 29.8}
+{"epoch": 50, "loss": 1.8432963581085204, "train_acc": 71.6, "lr": 1.467060222083663, "sec": 37.1}
+{"epoch": 60, "loss": 1.50968505859375, "train_acc": 78.6, "lr": 1.0329397779163372, "sec": 44.4}
+{"epoch": 70, "loss": 1.2990355310440063, "train_acc": 86.2, "lr": 0.6250000000000002, "sec": 51.7}
+{"epoch": 80, "loss": 1.0063831186294556, "train_acc": 93.2, "lr": 0.2924444461012776, "sec": 59.0}
+{"epoch": 90, "loss": 0.7077420110702515, "train_acc": 96.9, "lr": 0.0753842240176146, "sec": 66.4}
+{"epoch": 100, "loss": 0.5553136491775512, "train_acc": 98.7, "lr": 0.0, "sec": 73.7}
+{"config": {"kind": "vapt", "out": "/home/user/checkpoints/work/final/vapt_flip/seed42", "train_split": "train800+val200", "eval_val": false, "predict": "dev,test", "lr": 10.0, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 42, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": true, "save_logits": true, "log_every": 10, "augment": "flip", "label_smoothing": 0.0, "tta_flip": false, "from_state": null}, "diverged": false, "train_seconds": 73.7, "trainable_params": 132508, "dev_accuracy": 82.63999819755554}
+[run] /usr/bin/python -m method.train --kind vapt --out /home/user/checkpoints/work/final/vapt_flip/seed44 --train-split train800+val200 --predict dev,test --save-state --save-logits --lr 10.0 --wd 0.01 --seed 44 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10 --augment flip
+{"epoch": 10, "loss": 2.221310749053955, "train_acc": 61.1, "lr": 2.5, "sec": 8.0}
+{"epoch": 20, "loss": 2.346427845001221, "train_acc": 56.3, "lr": 2.4246157759823856, "sec": 15.2}
+{"epoch": 30, "loss": 4.780420669555664, "train_acc": 0.7, "lr": 2.2075555538987226, "sec": 22.5}
+{"epoch": 40, "loss": 2.29345073890686, "train_acc": 57.5, "lr": 1.875, "sec": 29.6}
+{"epoch": 50, "loss": 4.6969798622131345, "train_acc": 2.4, "lr": 1.467060222083663, "sec": 36.9}
+{"epoch": 60, "loss": 1.6459749841690063, "train_acc": 79.2, "lr": 1.0329397779163372, "sec": 44.3}
+{"epoch": 70, "loss": 1.2594966640472411, "train_acc": 86.4, "lr": 0.6250000000000002, "sec": 51.5}
+{"epoch": 80, "loss": 0.9720699920654297, "train_acc": 93.2, "lr": 0.2924444461012776, "sec": 58.7}
+{"epoch": 90, "loss": 0.6560008797645569, "train_acc": 97.6, "lr": 0.0753842240176146, "sec": 65.9}
+{"epoch": 100, "loss": 0.5278627908229828, "train_acc": 99.3, "lr": 0.0, "sec": 73.1}
+{"config": {"kind": "vapt", "out": "/home/user/checkpoints/work/final/vapt_flip/seed44", "train_split": "train800+val200", "eval_val": false, "predict": "dev,test", "lr": 10.0, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 44, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": true, "save_logits": true, "log_every": 10, "augment": "flip", "label_smoothing": 0.0, "tta_flip": false, "from_state": null}, "diverged": false, "train_seconds": 73.1, "trainable_params": 132508, "dev_accuracy": 83.79999995231628}
+[run] /usr/bin/python -m method.train --kind vapt --out /home/user/checkpoints/work/final/vapt_flip/seed82 --train-split train800+val200 --predict dev,test --save-state --save-logits --lr 10.0 --wd 0.01 --seed 82 --num-tokens 10 --hidden-dim 8 --kernel 2 --epochs 100 --warmup 10 --augment flip
+{"epoch": 10, "loss": 2.353042980194092, "train_acc": 57.4, "lr": 2.5, "sec": 8.1}
+{"epoch": 20, "loss": 2.4831236000061034, "train_acc": 53.0, "lr": 2.4246157759823856, "sec": 15.3}
+{"epoch": 30, "loss": 2.229850522994995, "train_acc": 58.9, "lr": 2.2075555538987226, "sec": 22.6}
+{"epoch": 40, "loss": 2.289101947784424, "train_acc": 58.5, "lr": 1.875, "sec": 29.9}
+{"epoch": 50, "loss": 1.8484320621490478, "train_acc": 70.1, "lr": 1.467060222083663, "sec": 37.1}
+{"epoch": 60, "loss": 1.5661722040176391, "train_acc": 81.1, "lr": 1.0329397779163372, "sec": 44.5}
+{"epoch": 70, "loss": 1.2068542699813842, "train_acc": 86.4, "lr": 0.6250000000000002, "sec": 51.8}
+{"epoch": 80, "loss": 0.9179901161193847, "train_acc": 93.8, "lr": 0.2924444461012776, "sec": 59.0}
+{"epoch": 90, "loss": 0.7122817873954773, "train_acc": 97.5, "lr": 0.0753842240176146, "sec": 66.2}
+{"epoch": 100, "loss": 0.5696240973472595, "train_acc": 98.6, "lr": 0.0, "sec": 73.5}
+{"config": {"kind": "vapt", "out": "/home/user/checkpoints/work/final/vapt_flip/seed82", "train_split": "train800+val200", "eval_val": false, "predict": "dev,test", "lr": 10.0, "wd": 0.01, "epochs": 100, "warmup": 10, "batch_size": 64, "seed": 82, "num_tokens": 10, "hidden_dim": 8, "kernel": 2, "prompt_dropout": 0.1, "mlp_dropout": 0.1, "vpt_depth": 1, "save_state": true, "save_logits": true, "log_every": 10, "augment": "flip", "label_smoothing": 0.0, "tta_flip": false, "from_state": null}, "diverged": false, "train_seconds": 73.5, "trainable_params": 132508, "dev_accuracy": 83.70000123977661}
+{"name": "vapt_flip", "kind": "vapt", "lr": 10.0, "wd": 0.01, "runs": [{"seed": 42, "dev_accuracy": 82.63999819755554, "diverged": false, "train_seconds": 73.7}, {"seed": 44, "dev_accuracy": 83.79999995231628, "diverged": false, "train_seconds": 73.1}, {"seed": 82, "dev_accuracy": 83.70000123977661, "diverged": false, "train_seconds": 73.5}]}

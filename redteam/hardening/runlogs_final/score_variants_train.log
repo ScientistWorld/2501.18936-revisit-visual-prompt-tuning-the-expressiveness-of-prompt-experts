@@ -1,0 +1,319 @@
+{
+  "experiments": {
+    "vtab1k_cifar100": {
+      "results": {
+        "full_finetune": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "lowshot_vapt": {
+          "accuracy": 59.046666666666674,
+          "tuned_percent": 0.15444064764837342
+        },
+        "lowshot_vpt": {
+          "accuracy": 61.919999999999995,
+          "tuned_percent": 0.19704271358283282
+        },
+        "vapt_10ep": {
+          "accuracy": 79.08,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vapt_aug": {
+          "accuracy": 83.29333333333334,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vapt_aug_ls": {
+          "accuracy": 83.49333333333333,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vapt_aug_ls_tta": {
+          "accuracy": 83.54666666666667,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vapt_aug_tta": {
+          "accuracy": 83.34666666666665,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vapt_devselect": {
+          "accuracy": 82.70666666666666,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vapt_ens3": {
+          "accuracy": 0.0,
+          "tuned_percent": 100.0
+        },
+        "vapt_flip": {
+          "accuracy": 83.38,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vapt_flip_tta": {
+          "accuracy": 83.60000000000001,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vapt_np20": {
+          "accuracy": 83.25999999999999,
+          "tuned_percent": 0.18518705001626132
+        },
+        "vapt_np20_aug": {
+          "accuracy": 83.39333333333333,
+          "tuned_percent": 0.18518705001626132
+        },
+        "vapt_np20_aug_tta": {
+          "accuracy": 83.38000000000001,
+          "tuned_percent": 0.18518705001626132
+        },
+        "vapt_r32": {
+          "accuracy": 81.65333333333332,
+          "tuned_percent": 0.19740635564268047
+        },
+        "vapt_static": {
+          "accuracy": 56.473333333333336,
+          "tuned_percent": 0.19704271358283282
+        },
+        "vapt_tta": {
+          "accuracy": 82.52666666666666,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vpt_aug": {
+          "accuracy": 79.56666666666666,
+          "tuned_percent": 0.19704271358283282
+        },
+        "vpt_aug_tta": {
+          "accuracy": 79.72,
+          "tuned_percent": 0.19704271358283282
+        }
+      }
+    }
+  },
+  "_metadata": {
+    "slice": "train (dev images)",
+    "runs_dir": "checkpoints/hardening",
+    "num_dev_images": 5000,
+    "num_runs_averaged": 3,
+    "parameter_budget": 171597,
+    "per_method": {
+      "full_finetune": {
+        "failed": true,
+        "reasons": [
+          "predictions.json must hold exactly 3 runs"
+        ],
+        "run_dev_accuracy": [
+          10.7
+        ],
+        "raw_dev_accuracy": 10.7,
+        "trainable_params": 85875556
+      },
+      "lowshot_vapt": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          59.84,
+          58.04,
+          59.26
+        ],
+        "raw_dev_accuracy": 59.046666666666674,
+        "trainable_params": 132508
+      },
+      "lowshot_vpt": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          58.3,
+          68.72,
+          58.74
+        ],
+        "raw_dev_accuracy": 61.919999999999995,
+        "trainable_params": 169060
+      },
+      "vapt_10ep": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          79.78,
+          77.82,
+          79.64
+        ],
+        "raw_dev_accuracy": 79.08,
+        "trainable_params": 132508
+      },
+      "vapt_aug": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          82.92,
+          84.2,
+          82.76
+        ],
+        "raw_dev_accuracy": 83.29333333333334,
+        "trainable_params": 132508
+      },
+      "vapt_aug_ls": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          83.66,
+          83.16,
+          83.66
+        ],
+        "raw_dev_accuracy": 83.49333333333333,
+        "trainable_params": 132508
+      },
+      "vapt_aug_ls_tta": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          83.98,
+          83.08,
+          83.58
+        ],
+        "raw_dev_accuracy": 83.54666666666667,
+        "trainable_params": 132508
+      },
+      "vapt_aug_tta": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          82.92,
+          84.16,
+          82.96
+        ],
+        "raw_dev_accuracy": 83.34666666666665,
+        "trainable_params": 132508
+      },
+      "vapt_devselect": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          82.02,
+          83.2,
+          82.9
+        ],
+        "raw_dev_accuracy": 82.70666666666666,
+        "trainable_params": 132508
+      },
+      "vapt_ens3": {
+        "failed": true,
+        "reasons": [
+          "397524 trainable parameters exceed the budget of 171597 (0.20% of the backbone)"
+        ],
+        "run_dev_accuracy": [
+          84.38,
+          84.02,
+          84.66
+        ],
+        "raw_dev_accuracy": 84.35333333333332,
+        "trainable_params": 397524
+      },
+      "vapt_flip": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          82.64,
+          83.8,
+          83.7
+        ],
+        "raw_dev_accuracy": 83.38,
+        "trainable_params": 132508
+      },
+      "vapt_flip_tta": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          83.14,
+          83.76,
+          83.9
+        ],
+        "raw_dev_accuracy": 83.60000000000001,
+        "trainable_params": 132508
+      },
+      "vapt_np20": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          83.18,
+          82.6,
+          84.0
+        ],
+        "raw_dev_accuracy": 83.25999999999999,
+        "trainable_params": 158888
+      },
+      "vapt_np20_aug": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          83.42,
+          83.6,
+          83.16
+        ],
+        "raw_dev_accuracy": 83.39333333333333,
+        "trainable_params": 158888
+      },
+      "vapt_np20_aug_tta": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          83.48,
+          83.54,
+          83.12
+        ],
+        "raw_dev_accuracy": 83.38000000000001,
+        "trainable_params": 158888
+      },
+      "vapt_r32": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          82.34,
+          80.92,
+          81.7
+        ],
+        "raw_dev_accuracy": 81.65333333333332,
+        "trainable_params": 169372
+      },
+      "vapt_static": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          18.2,
+          77.96,
+          73.26
+        ],
+        "raw_dev_accuracy": 56.473333333333336,
+        "trainable_params": 169060
+      },
+      "vapt_tta": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          82.34,
+          82.44,
+          82.8
+        ],
+        "raw_dev_accuracy": 82.52666666666666,
+        "trainable_params": 132508
+      },
+      "vpt_aug": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          80.06,
+          79.46,
+          79.18
+        ],
+        "raw_dev_accuracy": 79.56666666666666,
+        "trainable_params": 169060
+      },
+      "vpt_aug_tta": {
+        "failed": false,
+        "reasons": [],
+        "run_dev_accuracy": [
+          80.4,
+          79.5,
+          79.26
+        ],
+        "raw_dev_accuracy": 79.72,
+        "trainable_params": 169060
+      }
+    }
+  }
+}
