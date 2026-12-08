@@ -24,3 +24,8 @@
 ### [2026-06-13 06:12] - core_claim
 - Final verification confirmed the claimed milestone remains justified, strict problem/evaluation documentation is method-agnostic, and `python validate.py --compare` passes.
 - Documented the scaled-reference limitation and cleaned tracked generated trajectory logs from the repo state.
+
+### [2026-12-08] - core_claim (hardening, final iteration)
+- Replaced the DeiT-Tiny 5-shot proxy (which did not show the paper's effect) with the paper's own setting: VTAB-1k CIFAR-100, frozen ViT-B/16 supervised ImageNet-21k, paper recipe (100 epochs, warm-up + cosine, lr/wd grid on 800/200, 3 seeds).
+- Reference (hidden test, job `2eca2715-ed2`): VAPT 81.02% at 0.154% tuned vs VPT-Deep 77.13% at 0.197% and linear 66.61% (paper: 80.8 / 78.8 / 63.4). The core claim (higher accuracy with fewer parameters) holds by ~10x the run noise.
+- Hidden test hardened (labels only in `eval/test/`, everything recomputed from raw outputs, hard 0.20% parameter budget, dev/test consistency, failed runs get worst values); see HARDENING.md.

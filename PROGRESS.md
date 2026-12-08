@@ -56,3 +56,10 @@
 - Paper setting: ViT-B/16 supervised ImageNet-21K on FGVC and VTAB-1K, trained for 100 epochs with grid-searched hyperparameters.
 - Current scaled setting: DeiT-Tiny ViT checkpoint on CIFAR-100, with low-data stratified subsets for quick iteration. This preserves the algorithmic procedure: frozen ViT, VPT static deep prompts, and VAPT adaptive prompt experts generated inside ViT blocks. The scale change is to fit the first smoke test within a short job.
 - Parameter-efficiency deviation: at tiny embedding dimension, same prompt length does not preserve the paper's VAPT parameter advantage. The benchmark therefore uses fewer VAPT prompt tokens than VPT and reports trainable counts explicitly as a constraint metric.
+
+## Final iteration (hardening, 2026-12-08)
+
+The sections above describe iterations 1-10 on a DeiT-Tiny / CIFAR-100 5-shot proxy. That proxy
+has been replaced by the paper's own VTAB-1k CIFAR-100 / ViT-B/16 (ImageNet-21k) setting; see
+HARDENING.md for the reference (VAPT 81.02 vs VPT-Deep 77.13 vs linear 66.61 on the hidden test),
+the better/weaker variants, the shortcuts and what is left to the grader.
