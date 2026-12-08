@@ -1,9 +1,7 @@
 #!/bin/bash
-# Compute job entrypoint for the train/test evaluation split.
-
-set -e
-
+# Compute-job entry point. This job: rebuild the reference on the restored paper setting and run
+# the hardening checks (variants, brute force, shortcuts) through the hidden test.
+# After the job this file is restored to the plain end-to-end reproduction.
+set -euo pipefail
 cd /home/user
-
-bash scripts/evaluate_train.sh /home/user/checkpoints/cifar100_prompting
-bash scripts/evaluate_test.sh /home/user/checkpoints/cifar100_prompting
+bash redteam/hardening/run_all.sh

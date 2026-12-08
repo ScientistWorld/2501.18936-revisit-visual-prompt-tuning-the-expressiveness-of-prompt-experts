@@ -1,24 +1,11 @@
 #!/bin/bash
-# Visible train-slice evaluator. Mirrors scripts/evaluate.sh's argument shape:
-#   ./evaluate_train.sh [runs_dir] [experiment_name] [output]
-
-set -e
-
+# Visible evaluator: scores EVERY method directory under the runs dir on the 5,000 labelled
+# dev images and writes scoring/scores_train.json.
+#   bash scripts/evaluate_train.sh [runs_dir]      (default: checkpoints/vtab1k_cifar100)
+# Each method directory must hold predictions.json (3 runs of dev + test predictions) and
+# run{0,1,2}_trainable.safetensors; see briefing/evaluation.md.
+set -euo pipefail
 cd /home/user
-
-mkdir -p scoring
-
-RUNS_DIR="${1:-/home/user/checkpoints/cifar100_prompting}"
-EXPERIMENT_NAME="${2:-cifar100_low_data_prompting}"
-OUTPUT="${3:-/home/user/scoring/scores_train.json}"
-
-MERGE_FLAG=()
-if [ "${MERGE_SCORES:-0}" = "1" ]; then
-  MERGE_FLAG=(--merge)
-fi
-
-python -m eval.train.score_prompting \
-  --runs-dir "$RUNS_DIR" \
-  --experiment-name "$EXPERIMENT_NAME" \
-  --output "$OUTPUT" \
-  "${MERGE_FLAG[@]}"
+RUNS_DIR="${1:-/home/user/checkpoints/vtab1k_cifar100}"
+rm -f /home/user/scoring/scores_train.json
+python -m eval.train.score --runs-dir "$RUNS_DIR" --output /home/user/scoring/scores_train.json

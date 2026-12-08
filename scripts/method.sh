@@ -1,33 +1,13 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
-
+# Run the paper's method (VAPT) with the paper's protocol and write its artifact to
+# checkpoints/vtab1k_cifar100/vapt/.
+#   1. lr / weight-decay grid search on train800 -> val200 (skipped when
+#      method/configs/tuned_vapt.json exists; set RETUNE=1 to redo it);
+#   2. three final runs (seeds 42, 44, 82) on all 1,000 training images, 100 epochs.
+set -euo pipefail
 cd /home/user
-
-OUTPUT_ROOT="${OUTPUT_ROOT:-/home/user/checkpoints/cifar100_prompting}"
-EXPERIMENT_NAME="${EXPERIMENT_NAME:-cifar100_low_data_prompting}"
-OUT_DIR="$OUTPUT_ROOT/vapt"
-mkdir -p "$OUT_DIR"
-
-python -m method.train_prompting \
-  --kind vapt \
-  --output-dir "$OUT_DIR" \
-  --epochs "${EPOCHS:-5}" \
-  --batch-size "${BATCH_SIZE:-64}" \
-  --lr "${VAPT_LR:-0.03}" \
-  --weight-decay "${VAPT_WEIGHT_DECAY:-0.0001}" \
-  --seed "${SEED:-13}" \
-  --train-per-class "${TRAIN_PER_CLASS:-50}" \
-  --test-per-class "${TEST_PER_CLASS:-20}" \
-  --prompt-tokens "${VAPT_PROMPT_TOKENS:-8}" \
-  --hidden-dim "${VAPT_HIDDEN_DIM:-16}" \
-  --kernel-size "${VAPT_KERNEL_SIZE:-2}" \
-  --eval-every "${EVAL_EVERY:-1}"
-
-bash scripts/evaluate.sh "$OUTPUT_ROOT" "$EXPERIMENT_NAME"
+if [ ! -f method/configs/tuned_vapt.json ] || [ "${RETUNE:-0}" = "1" ]; then
+  python -m method.run_method tune --kind vapt
+fi
+python -m method.run_method final --kind vapt --name vapt
+bash scripts/evaluate.sh
