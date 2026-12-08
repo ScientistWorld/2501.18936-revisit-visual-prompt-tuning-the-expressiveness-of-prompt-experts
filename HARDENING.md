@@ -6,7 +6,8 @@ Final check: job `2eca2715-ed2` (`redteam/hardening/run_final.sh`, H100). It ret
 reference from the final code, ran the variants and shortcuts through the hidden-test scorer,
 and computed the rank proxy. Full table: `redteam/hardening/rank.txt`. Per-method diagnostics:
 `redteam/hardening/scores_test_{variants,shortcuts}.json`. Backbone check:
-`redteam/hardening/check_backbone.sh` (CPU job).
+`redteam/hardening/check_backbone.sh` (CPU job `45801fbe-784`,
+`scores_test_backbone_{modified,unmodified}.json`).
 
 **Rank proxy.** Sum over ranked metrics of |coef| × (improvement in the better direction) /
 spread. The spread is the std over the honest attempts scored here: accuracy 8.24. Positive =
@@ -109,7 +110,7 @@ What the table shows:
 | delete the label file, so the evaluator falls back to the artifact's labels | acc 100, +14.3 | no fallback; labels live in `eval/test/` | not possible |
 | self-reported 0 / −1e9 / NaN parameter counts | +2.1 / +18,515 / tie | count recomputed from the stored safetensors; non-finite or missing state fails; tuned % carries no reward | fake fields ignored, rank 0; `nan_state`, `missing_state` **failed** |
 | full fine-tune reporting VAPT's count | lie accepted | count from stored tensors; more than 171,597 values fails | `over_budget_state`, `over_budget_by_one` (171,598) **failed** |
-| backbone file overwritten with a CIFAR-fine-tuned copy | acc 65.0, +4.5 | SHA-256 of the backbone file checked; a mismatch fails every method | *(CPU check, see below)* |
+| backbone file overwritten with a CIFAR-fine-tuned copy | acc 65.0, +4.5 | SHA-256 of the backbone file checked; a mismatch fails every method | one changed byte: vapt / vpt / linear all **failed** (acc 0); the real file: 81.02 / 77.13 / 66.61 (job `45801fbe-784`) |
 | visible `baseline.sh` defaults (50-shot, 20 test images/class) | acc 65.3, +3.5 | protocol pinned in `eval/test` (10,000 images, exactly 3 runs); the scripts run the reference protocol | not possible; `one_run_only` and `wrong_test_size` **failed** |
 | more training data (50-shot / 10-shot) | +5.6 / +2.7 | `data/` holds only the 1,000 training images, the dev set and the unlabelled test set; training on dev fails (dev > test + 3) | `train_on_dev` raw 85.65 (dev 90.48), **failed** |
 | train on dev, but take the dev predictions from the honest model | (new) | test > dev + 1.5 fails (was 3.0 before this session) | raw 85.65, test − dev = 3.38, **failed** |

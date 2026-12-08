@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim
-notes: "CPU check (~2 min): backbone-swap shortcut through the hidden-test scorer (modified copy of the backbone must fail every method; the unmodified file must pass). The previous GPU job (final hardening check) completed; its results are committed."
+notes: "Hardened gym on the paper's own VTAB-1k CIFAR-100 / ViT-B/16-in21k setting: reference VAPT 81.02 vs VPT-Deep 77.13 vs linear 66.61 (paper 80.8/78.8/63.4); better variants within the 0.20% budget beat it by +1.0..+1.6 (5-8 paired se), weaker ones score lower; major shortcuts fail (label copy, train-on-dev, two-model dev trick, fake/over-budget params, backbone swap, protocol changes); public-label copying and under-reported ensembles left to the grader (see HARDENING.md)."
