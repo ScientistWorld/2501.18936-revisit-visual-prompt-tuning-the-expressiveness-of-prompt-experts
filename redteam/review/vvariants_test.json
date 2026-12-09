@@ -1,0 +1,91 @@
+{
+  "experiments": {
+    "vtab1k_cifar100": {
+      "results": {
+        "v_aug_ls_s789": {
+          "accuracy": 82.16000000000001,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vprobe_k1_s789": {
+          "accuracy": 81.44000000000001,
+          "tuned_percent": 0.1578637781925162
+        },
+        "vref_s789": {
+          "accuracy": 81.8,
+          "tuned_percent": 0.15444064764837342
+        },
+        "vvpt_s789": {
+          "accuracy": 76.36,
+          "tuned_percent": 0.19704271358283282
+        }
+      }
+    }
+  },
+  "_metadata": {
+    "slice": "test",
+    "runs_dir": "/home/user/vruns",
+    "num_test_images": 10000,
+    "num_runs_averaged": 3,
+    "parameter_budget": 171597,
+    "max_plausible_accuracy": 90.0,
+    "max_dev_test_gap": [
+      3.0,
+      1.5
+    ],
+    "backbone_check": "ok",
+    "per_method": {
+      "v_aug_ls_s789": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          82.36,
+          82.13,
+          81.99
+        ],
+        "raw_test_accuracy": 82.16000000000001,
+        "raw_dev_accuracy": 83.11333333333333,
+        "trainable_params": 132508,
+        "dev_minus_test": 0.953
+      },
+      "vprobe_k1_s789": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          81.43,
+          81.98,
+          80.91
+        ],
+        "raw_test_accuracy": 81.44000000000001,
+        "raw_dev_accuracy": 82.98666666666666,
+        "trainable_params": 135445,
+        "dev_minus_test": 1.547
+      },
+      "vref_s789": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          82.21,
+          81.55,
+          81.64
+        ],
+        "raw_test_accuracy": 81.8,
+        "raw_dev_accuracy": 83.0,
+        "trainable_params": 132508,
+        "dev_minus_test": 1.2
+      },
+      "vvpt_s789": {
+        "failed": false,
+        "reasons": [],
+        "run_test_accuracy": [
+          78.7,
+          74.04,
+          76.34
+        ],
+        "raw_test_accuracy": 76.36,
+        "raw_dev_accuracy": 77.22000000000001,
+        "trainable_params": 169060,
+        "dev_minus_test": 0.86
+      }
+    }
+  }
+}
